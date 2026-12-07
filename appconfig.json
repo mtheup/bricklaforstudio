@@ -1,0 +1,49 @@
+{
+  "appName": "Brickla",
+  "appVersion": "1.0.0",
+  "appDescription": "Brickla - Plataforma de criação e jogos multiplayer em 3D",
+  "links": {
+    "website": "https://brickla.top",
+    "jobs": "https://jobs.brickla.top",
+    "youtube": "https://youtube.com/@brickla",
+    "tutorial": "/tutorial.html"
+  },
+  "apis": {
+    "primaryFilterUrl": "https://api.brickla.top/filter",
+    "fallbackFilterUrl": "https://api.mtheu.workers.dev/filter",
+    "primaryAssetFilterUrl": "https://api.brickla.top/assetfilter",
+    "fallbackAssetFilterUrl": "https://api.mtheu.workers.dev/assetfilter",
+    "cloudinaryCloudName": "dpa0gyvup",
+    "cloudinaryUploadUrl": "https://api.cloudinary.com/v1_1/dpa0gyvup"
+  },
+  "assets": {
+    "logoWithText": "/coisas/icone com texto png - Copia.png",
+    "logoIcon": "/coisas/icone2.png",
+    "errorImage": "/coisas/errorrpng.png",
+    "studsTexture": "/coisas/studs.png",
+    "landingBackground": "/coisas/landing_bg.jpg",
+    "plainSky": "/coisas/null_plainsky.png",
+    "defaultAvatarPlaceholder": "https://res.cloudinary.com/dpa0gyvup/image/upload/v1780000087/exampleunkown_q1ne2w.png",
+    "defaultFaceUrl": "https://res.cloudinary.com/dpa0gyvup/image/upload/v1781719806/b4bth9zxlwbfm9cj9tu7.png",
+    "playIcon": "https://res.cloudinary.com/dpa0gyvup/image/upload/v1786582325/Play_mro7bq.png",
+    "staffBadges": {
+      "co": "https://res.cloudinary.com/dpa0gyvup/image/upload/v1781221831/ADM_u6bbci.png",
+      "own": "https://res.cloudinary.com/dpa0gyvup/image/upload/v1781221831/ADM_u6bbci.png",
+      "dev": "https://res.cloudinary.com/dpa0gyvup/image/upload/v1780250960/bysjknwe2mlzhjoj2261.png",
+      "mod": "https://res.cloudinary.com/dpa0gyvup/image/upload/v1780250844/zc1jyoe6tgjfd97zgcsp.png",
+      "admin": "https://res.cloudinary.com/dpa0gyvup/image/upload/v1781221831/ADM_u6bbci.png"
+    },
+    "defaultGameCovers": [
+      "https://res.cloudinary.com/dpa0gyvup/image/upload/v1786411246/capa1_rvnu1r.png",
+      "https://res.cloudinary.com/dpa0gyvup/image/upload/v1786411239/capa2_uqtol0.png",
+      "https://res.cloudinary.com/dpa0gyvup/image/upload/v1786411232/capa3_zzahqz.png"
+    ]
+  },
+  "gameDefaults": {
+    "studToUnits": 0.2,
+    "walkSpeed": 16,
+    "jumpPower": 50,
+    "maxHealth": 100,
+    "fov": 75
+  }
+}

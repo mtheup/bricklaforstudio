@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User Admin</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("users-useradmin.html","User Admin");
+const u=user(uid);const sel=`<select onchange="location.search='?ID='+this.value">${U.map(x=>`<option value="${x[0]}" ${x[0]==uid?'selected':''}>${x[1]} (${x[0]})</option>`).join('')}</select>`;
+const P=PUN.filter(p=>p[1]==uid),N=(NOTES[uid]||[]);
+const inv=[["Cool Hat","Hat","2026-08-10"],["Red Shirt","Shirt","2026-07-01"],["Welcome Badge","Badge","2020-03-14"]];
+$("#app").innerHTML=`<p>Usuário: ${sel} · <a href="user.html?ID=${uid}">User actions</a> · <a href="users-moderateuser.html?ID=${uid}">Moderate</a></p>
+<table id="tblUserAdmin"><tr><td class="ua_fieldset_col1" style="vertical-align:top">
+<fieldset><legend>Account Summary</legend><table class="ua_component_col1">
+<tr><td>Name</td><td>${u[1]}</td></tr><tr><td>ID</td><td>${u[0]}</td></tr><tr><td>Email</td><td>${u[2]}</td></tr><tr><td>RoleSet</td><td>${u[3]}</td></tr>
+<tr><td>Created</td><td>${u[5]}</td></tr><tr><td>Last activity</td><td>${u[6]}</td></tr><tr><td>Last location</td><td>${u[7]}</td></tr><tr><td>Online</td><td>${cb(u[4])}</td></tr>
+<tr><td>Approved</td><td>${cb(u[10])}</td></tr><tr><td>Membership</td><td>${u[8]}</td></tr><tr><td>Robux</td><td>${u[11].toLocaleString()}</td></tr><tr><td>Country</td><td>${u[12]}</td></tr>
+<tr><td>Moderation</td><td><span class="pill ${u[9].split(' ')[0]}">${u[9]}</span></td></tr></table></fieldset>
+<fieldset><legend>Billing Info</legend><div class="ua_component_col1">${tbl(["ID","Item","Amount","Status","Date"],PAY.filter(p=>p[1]==uid).map(p=>[p[0],p[2],p[3],`<span class="pill ${p[4]}">${p[4]}</span>`,p[5]]),"Sem transações.")}</div></fieldset>
+<fieldset><legend>Punishments</legend><div class="ua_component_col1">${tbl(["ID","Type","Moderator","Date","Expires","Reason"],P.map(p=>[p[0],p[2],ulink(p[4]),p[5],p[6],p[7]]),"There are no punishments against this user.")}</div></fieldset>
+<fieldset><legend>Profile Ratings</legend>someone didn't scroll down, so I don't have this section of the page &gt;:(</fieldset></td>
+<td class="ua_fieldset_col2" style="vertical-align:top">
+<fieldset><legend>User Notes</legend><div class="ua_component_col2_div"><div class="UserNotesContainer" id="nl">${N.map(x=>`<p>${x}</p>`).join("")||"<p><i>Sem notas.</i></p>"}</div>
+<textarea id="nt" class="text_area" placeholder="Nova nota"></textarea><br><button onclick="const t=nt.value.trim();if(t){nl.insertAdjacentHTML('beforeend','<p>'+new Date().toISOString().slice(0,10)+' · você — '+t.replace(/</g,'&lt;')+'</p>');nt.value=''}">Add Note</button></div></fieldset>
+<fieldset><legend>Update User</legend><div class="ua_component_col2_div">Name <input class="input_long" value="${u[1]}"><br>Email <input class="input_long" value="${u[2]}"><br>RoleSet <select><option>User<option>Moderator<option>Admin</select><br>Membership <select><option>NBC<option>BC<option>TBC<option>OBC</select><br><button>Update</button> <button>Reset Password</button></div></fieldset>
+<fieldset><legend>Give and Take</legend><div class="ua_component_col2_div">Item ID <input class="input_short"> Robux <input class="input_shorter"><br><button>Give</button> <button>Take</button><br><br><b>Inventory</b>${tbl(["Item","Type","Acquired"],inv)}</div></fieldset></td></tr></table>`;</script></body></html>

@@ -1,0 +1,440 @@
+Download the React DevTools for a better development experience: https://react.dev/link/react-devtools
+ THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+warn @ /node_modules/.vite/deps/chunk-X2GNN3BE.js?v=8ea51575:746
+/node_modules/.vite/….js?v=8ea51575:1283 Uncaught Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+ THREE.WebGLRenderer: Context Lost.
+ THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+warn @ /node_modules/.vite/deps/chunk-X2GNN3BE.js?v=8ea51575:746
+/node_modules/.vite/….js?v=8ea51575:1283 Uncaught Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+ THREE.WebGLRenderer: Context Lost.
+ THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+warn @ /node_modules/.vite/deps/chunk-X2GNN3BE.js?v=8ea51575:746
+/node_modules/.vite/….js?v=8ea51575:1283 Uncaught Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+ THREE.WebGLRenderer: Context Lost.
+ THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+warn @ /node_modules/.vite/deps/chunk-X2GNN3BE.js?v=8ea51575:746
+/node_modules/.vite/….js?v=8ea51575:1283 Uncaught Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+ THREE.WebGLRenderer: Context Lost.
+ THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+warn @ /node_modules/.vite/deps/chunk-X2GNN3BE.js?v=8ea51575:746
+/node_modules/.vite/….js?v=8ea51575:1283 Uncaught Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+ THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+warn @ /node_modules/.vite/deps/chunk-X2GNN3BE.js?v=8ea51575:746
+/node_modules/.vite/….js?v=8ea51575:1283 Uncaught Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+2 THREE.WebGLRenderer: Context Lost.
+ [2026-11-23T19:30:33.109Z]  @firebase/firestore: Firestore (12.11.0): RestConnection RPC 'RunAggregationQuery' 0x8c7d64ed failed with error:  {"code":"failed-precondition","name":"FirebaseError"} url:  https://firestore.googleapis.com/v1/projects/blocka-3b9e2/databases/(default)/documents:runAggregationQuery?key=AIzaSyBAIfjGRv5q85lVBPnXnBmFxPt3CDk_t28 request: {"structuredAggregationQuery":{"aggregations":[{"alias":"aggregate_0","count":{}}],"structuredQuery":{"from":[{"collectionId":"replies","allDescendants":true}],"where":{"fieldFilter":{"field":{"fieldPath":"authorId"},"op":"EQUAL","value":{"stringValue":"Haqhwgs3Q2RQoZPs2lJ3ozhhq3G3"}}}}}}
+defaultLogHandler @ /node_modules/.vite/deps/chunk-SFHI6BYA.js?v=8ea51575:1083
+6 THREE.THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+warn @ /node_modules/.vite/deps/chunk-X2GNN3BE.js?v=8ea51575:746
+6/node_modules/.vite/….js?v=8ea51575:1283 Uncaught Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44) Object
+componentDidCatch @ /src/components/Avatar3D.tsx:47
+ Error: R3F: Hooks can only be used within the Canvas component!
+    at useStore (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1283:21)
+    at useThree (/node_modules/.vite/deps/chunk-6CCHNMZ2.js?v=8ea51575:1287:10)
+    at useTexture (/node_modules/.vite/deps/@react-three_drei.js?v=8ea51575:83554:14)
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+    at Object.react_stack_bottom_frame (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7942:20)
+    at It (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:3909:18)
+    at ks (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:4956:376)
+    at tt (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:5283:20)
+    at B (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:2740:63)
+    at Ph (/node_modules/.vite/deps/chunk-K23NY33Z.js?v=8ea51575:7156:44)
+
+The above error occurred in the <CanvasImpl> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, Avatar3DErrorBoundary.
+
+defaultOnCaughtError @ /node_modules/.vite/deps/chunk-LI5JWNBR.js?v=8ea51575:6733
+ 3D Avatar Render Failed Error: R3F: Hooks can only be used within the Canvas component!
+    at TexturedFace (/src/components/Avatar3D.tsx:77:19)
+ Object
+ [2026-11-23T19:30:33.812Z]  @firebase/firestore: Firestore (12.11.0): RestConnection RPC 'RunAggregationQuery' 0x8c7d64eb failed with error:  {"code":"failed-precondition","name":"FirebaseError"} url:  https://firestore.googleapis.com/v1/projects/blocka-3b9e2/databases/(default)/documents:runAggregationQuery?key=AIzaSyBAIfjGRv5q85lVBPnXnBmFxPt3CDk_t28 request: {"structuredAggregationQuery":{"aggregations":[{"alias":"aggregate_0","count":{}}],"structuredQuery":{"from":[{"collectionId":"replies","allDescendants":true}],"where":{"fieldFilter":{"field":{"fieldPath":"authorId"},"op":"EQUAL","value":{"stringValue":"Haqhwgs3Q2RQoZPs2lJ3ozhhq3G3"}}}}}}
+6 THREE.WebGLRenderer: Context Lost.

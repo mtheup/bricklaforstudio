@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find Users</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("users-find.html","Find Users");
+
+$("#app").innerHTML=`<div>Billing: Billing Search has been moved <a href="payments.html">HERE</a></div><br>
+<div>User Name <input id="n"> <button onclick="go()">Search By Username</button></div><br><hr><br>
+<div>User ID <input id="i"> <button onclick="go()">Search By User ID</button></div><br><hr><br>
+<div>Email Address <input id="e"> <button onclick="go()">Search By Email Address</button></div><br><hr>
+<p>User Search Results <span id="cnt"></span></p><div id="r"></div><br><button id="bm" class="hide" onclick="alert('Demo: abrir moderação dos selecionados.')">Moderate Selected Users</button>`;
+function go(){const n=$("#n").value.toLowerCase(),i=$("#i").value.trim(),e=$("#e").value.toLowerCase();
+ const L=U.filter(x=>x[1].toLowerCase().includes(n)&&(!i||x[0]==i)&&x[2].toLowerCase().includes(e));
+ $("#cnt").textContent="("+L.length+")";
+ $("#r").innerHTML=tbl(["Name","ID","Online","Email","RoleSet","Creation Date","Last Activity","Approved","Last Location","BC","Moderation Status","Moderate User"],
+ L.map(x=>[`<a href="users-useradmin.html?ID=${x[0]}">${x[1]}</a>`,x[0],cb(x[4]),x[2],x[3],x[5],x[6],cb(x[10]),x[7],x[8],`<span class="pill ${x[9].split(' ')[0]}">${x[9]}</span>`,`<input type="checkbox" class="m">`]),"No users found");
+ document.querySelectorAll(".m").forEach(c=>c.onchange=()=>$("#bm").classList.toggle("hide",!$(".m:checked")));}
+go();</script></body></html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moderate</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("users-moderate.html","Moderate");
+
+$("#app").innerHTML=`<div style="margin:0 auto;width:600px"><div class="RBXPanel" style="border-color:lightsteelblue;background:lightsteelblue"><div class="PanelHeader" style="background:steelblue;color:#fff">Specifications</div><div class="PanelBody" style="background:lightsteelblue;padding:6px">
+<h4>This page should contain the following:</h4><ul style="margin-left:20px"><li>User name, user ID, basic user info.</li><li>UserBlurb/Description, UserStatus.</li><li>Recently modified Assets (this includes recently created Assets, we'll sort by Updated)</li><li>All places (including their statuses)</li><li>Hyper-links to payments, transactions on-site, trades, messages, IP addresses, MAC addresses</li><li>Moderation card + cheat detections &amp; past punishments (essentially bottom-half of ModerateUser.aspx)</li><li>Pretty much a hotspot for any user-generated content for the user with the given ID in the request query</li></ul></div></div></div>`;</script></body></html>

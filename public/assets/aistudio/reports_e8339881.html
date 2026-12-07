@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abuse Reports</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("reports.html","Abuse Reports");
+
+$("#app").innerHTML=`<h2>Abuse Reports</h2><div class="tools">Filtro: <select id="f" onchange="d()"><option>All<option>Pending<option>Reviewed</select> Tipo: <select id="t" onchange="d()"><option>All${[...new Set(REP.map(r=>r[2]))].map(x=>`<option>${x}`).join("")}</select></div><div id="r"></div>`;
+function d(){const f=$("#f").value,t=$("#t").value;$("#r").innerHTML=tbl(["ID","User","Type","Source","Text","Status",""],REP.filter(r=>(f=="All"||r[5]==f)&&(t=="All"||r[2]==t)).map(r=>[r[0],ulink(r[1]),r[2],r[3],r[4],`<span class="pill ${r[5]}">${r[5]}</span>`,`<a href="users-moderateuser.html?ID=${r[1]}">Review</a>`]),"Nada encontrado")}d();</script></body></html>

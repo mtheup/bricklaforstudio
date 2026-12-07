@@ -1,0 +1,18 @@
+[Unit]
+Description=Brickla Authoritative C++ Game Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/brickla/Server
+ExecStart=/opt/brickla/Server/brickla-server --host 127.0.0.1 --port 8080
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+Environment=FIREBASE_PROJECT_ID=blocka-3b9e2
+Environment=FIRESTORE_DATABASE_ID=(default)
+Environment=ALLOW_CLIENT_MAP_SEED=0
+
+[Install]
+WantedBy=multi-user.target

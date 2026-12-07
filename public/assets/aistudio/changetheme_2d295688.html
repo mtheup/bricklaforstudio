@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Change Theme</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("changetheme.html","Change Theme");
+
+$("#app").innerHTML=`<div class="AdminPanel"><h3>Change Theme</h3>Tema: <select id="th"><option value="">Padrão<option value="dark">Escuro</select> <button onclick="document.body.style.filter=th.value?'invert(1) hue-rotate(180deg)':''">Aplicar</button><p><i>A página original estava vazia; seletor simples de demonstração.</i></p></div>`;</script></body></html>

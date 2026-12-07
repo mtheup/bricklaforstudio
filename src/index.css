@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Comic Sans MS", "Chalkboard SE", "Comic Neue", sans-serif;
+  --color-primary: #0066b3;
+  --color-secondary: #ef4444;
+  --color-accent: #00c000;
+  --color-classic-blue: #8fb2e4;
+  --color-classic-border: #555555;
+}
+
+@layer base {
+  body {
+    @apply bg-[#eef2f6] text-[#1a1a1a] font-sans antialiased;
+  }
+}
+
+@layer components {
+  .classic-container {
+    @apply max-w-[900px] mx-auto bg-white border-x border-black/20 min-h-screen shadow-2xl;
+  }
+
+  .classic-box {
+    @apply bg-white border border-gray-400 shadow-sm overflow-hidden;
+  }
+
+  .classic-box-header {
+    @apply bg-[#444444] text-white px-2 py-1 text-sm font-bold;
+  }
+
+  .classic-box-content {
+    @apply bg-white p-3 text-xs text-gray-800;
+  }
+
+  .btn-classic {
+    @apply px-4 py-1 bg-gray-100 border border-gray-400 text-[10px] font-bold hover:bg-gray-200 active:bg-gray-300 transition-colors;
+    box-shadow: inset 1px 1px 0 white;
+  }
+
+  .btn-play-classic {
+    @apply px-8 py-2 bg-[#00c000] text-white font-black text-xl rounded-full border-2 border-white shadow-lg hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2;
+    background: linear-gradient(180deg, #00e000 0%, #00a000 100%);
+  }
+  
+  .nav-link-classic {
+    @apply px-3 py-1 text-[#0066b3] font-bold hover:underline text-sm;
+  }
+
+  .classic-input {
+    @apply w-full border border-gray-400 px-1 py-0.5 text-xs focus:outline-none focus:border-blue-500;
+  }
+
+  .header-gradient {
+    background: linear-gradient(180deg, #8fb2e4 0%, #c0d3ff 100%);
+  }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* Custom Modern Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #0066b3;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* From Uiverse.io by kennyotsu */
+.game-loading-container {
+  width: 100%;
+  height: 100%;
+  background-color: #313131;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.171) 2px, transparent 0);
+  background-size: 30px 30px;
+  background-position: -5px -5px;
+}
+
+/* Spinner border & Visually hidden utilities */
+.spinner-border {
+  display: inline-block;
+  width: 5.25rem;
+  height: 5.25rem;
+  vertical-align: -0.125em;
+  border: 0.42em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: 0.75s linear infinite spinner-border-anim;
+}
+
+.spinner-border.text-primary {
+  color: #00a2ff;
+}
+
+@keyframes spinner-border-anim {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Ensure win7 modal windows in React dialogs are always visible and styled properly */
+.win7 .window {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.win7 .window[role="dialog"] {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* =========================================================
+   Classic Roblox WebForms Admin Panel Theme Styles
+   ========================================================= */
+
+.admin-body {
+  background-color: #eaeaea;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  color: #333333;
+}
+
+.admin-sidebar {
+  width: 220px;
+  background-color: #eaeaea;
+  border-right: 1px solid #333333;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.admin-sidebar-dash {
+  background: #ffffff;
+  border: 1px solid #999999;
+  padding: 8px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.admin-sidebar-dash table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-sidebar-dash td {
+  padding: 2px 4px;
+}
+
+.admin-sidebar-dash td:last-child {
+  text-align: right;
+  font-weight: bold;
+}
+
+.admin-tree {
+  background: #ffffff;
+  border: 1px dashed #333333;
+  padding: 6px 4px;
+  font-family: Verdana, sans-serif;
+  font-size: 11px;
+}
+
+.admin-tree-item {
+  padding: 2px 4px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.1s;
+}
+
+.admin-tree-item:hover {
+  background: #f1f5f9;
+  color: #1e52d5;
+}
+
+.admin-tree-item.active {
+  background: #ffcc66;
+  font-weight: bold;
+  color: #000000;
+  border: 1px solid #d9c36b;
+}
+
+.admin-panel-card {
+  background: #ivory;
+  background-color: #ffffff;
+  border: 1px solid #333333;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.admin-fieldset {
+  border: 1px solid #888888;
+  background-color: #ffffff;
+  padding: 12px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.admin-legend {
+  padding: 0 6px;
+  font-weight: bold;
+  font-size: 12px;
+  color: #000000;
+  font-family: Verdana, Arial, sans-serif;
+}
+
+.admin-grid {
+  width: 100%;
+  border-collapse: collapse;
+  color: #333333;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 11px;
+}
+
+.admin-grid th {
+  background: #507cd1;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+  padding: 5px 8px;
+  border: 1px solid #3c5ea4;
+}
+
+.admin-grid tr:nth-child(odd) td {
+  background: #eff3fb;
+}
+
+.admin-grid tr:nth-child(even) td {
+  background: #ffffff;
+}
+
+.admin-grid td {
+  padding: 5px 8px;
+  border: 1px solid #d1d5db;
+}
+
+.admin-grid tr:hover td {
+  background: #e2e8f0;
+}
+
+.admin-grid-header-dark th {
+  background: #1e293b;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.admin-grid-header-red th {
+  background: #990000;
+  color: #ffffff;
+  border-color: #660000;
+}
+
+.admin-tabs {
+  display: inline-flex;
+  background: #fffbd6;
+  border: 1px solid #cccccc;
+  margin-bottom: 12px;
+}
+
+.admin-tab {
+  padding: 6px 16px;
+  color: #900000;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  border-right: 1px solid #e5e5e5;
+  transition: background 0.15s;
+}
+
+.admin-tab:hover {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.admin-tab.active {
+  background: #ffcc66;
+  color: #000000;
+  border-bottom: 2px solid #900000;
+}
+
+.admin-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.admin-pill-ok {
+  background: #2a8a3e;
+}
+
+.admin-pill-warn {
+  background: #d98a00;
+}
+
+.admin-pill-ban {
+  background: #cc3333;
+}
+
+.admin-pill-neutral {
+  background: #6b7280;
+}
+
+.admin-blue-box {
+  background: #b0c4de; /* lightsteelblue */
+  border: 1px solid #708090;
+  padding: 8px;
+}
+
+.admin-btn {
+  background: #e1e1e1;
+  border: 1px solid #707070;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-family: Verdana, Arial, sans-serif;
+  font-weight: bold;
+  color: #000000;
+  cursor: pointer;
+  box-shadow: inset 1px 1px 0 #ffffff;
+}
+
+.admin-btn:hover {
+  background: #e5f1fb;
+  border-color: #0078d7;
+}
+
+.admin-btn-red {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+}
+
+.admin-btn-red:hover {
+  background: #991b1b;
+}
+
+.admin-btn-green {
+  background: #16a34a;
+  color: #ffffff;
+  border: 1px solid #15803d;
+}
+
+.admin-btn-green:hover {
+  background: #166534;
+}
+
+.admin-btn-blue {
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid #1d4ed8;
+}
+
+.admin-btn-blue:hover {
+  background: #1e40af;
+}
+
+

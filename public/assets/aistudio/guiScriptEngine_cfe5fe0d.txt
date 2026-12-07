@@ -1,0 +1,981 @@
+import { activeSession, callLuaCallback, bindMethod, luaToJs, resolveColorHex } from './GameApiBridge';
+import { resolveBricklaAsset } from '../services/assetService';
+
+export interface GuiScriptParsed {
+  html: string;
+  luaCode: string;
+}
+
+const bindGuiMethod = (owner: any, fn: (...args: any[]) => any) => bindMethod(owner, fn);
+
+/**
+ * Parses a GuiScript source code, extracting the embedded @HTML.func block
+ */
+export function parseGuiScriptSource(source: string): GuiScriptParsed {
+  if (!source || typeof source !== 'string') {
+    return { html: '', luaCode: '' };
+  }
+
+  const htmlMarkerRegex = /@HTML(?:\.func)?/i;
+  const match = source.match(htmlMarkerRegex);
+
+  if (!match) {
+    return { html: '', luaCode: source };
+  }
+
+  const markerIdx = match.index!;
+  const markerLength = match[0].length;
+
+  const beforeMarker = source.slice(0, markerIdx);
+  const afterMarker = source.slice(markerIdx + markerLength);
+
+  const lines = afterMarker.split('\n');
+  const htmlLines: string[] = [];
+  const luaLines: string[] = [];
+
+  let readingHtml = true;
+  let tagDepth = 0;
+
+  const countTags = (str: string) => {
+    const cleanStr = str.replace(/<!--[\s\S]*?-->/g, '');
+    const openTags = cleanStr.match(/<([a-z1-6]+)(?:\s+[^>]*?)?(?<!\/)>/gi) || [];
+    const voidElementNames = ['img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'embed'];
+
+    let opens = 0;
+    for (const tag of openTags) {
+      const tagName = tag.match(/<([a-z1-6]+)/i)?.[1]?.toLowerCase();
+      if (tagName && !voidElementNames.includes(tagName)) {
+        opens++;
+      }
+    }
+
+    const closeTags = cleanStr.match(/<\/([a-z1-6]+)>/gi) || [];
+    const closes = closeTags.length;
+
+    return opens - closes;
+  };
+
+  const isLuaStartLine = (trimmed: string) => {
+    return (
+      trimmed.startsWith('Gui:') ||
+      trimmed.startsWith('Gui.') ||
+      trimmed.startsWith('World:') ||
+      trimmed.startsWith('World.') ||
+      trimmed.startsWith('Player.') ||
+      trimmed.startsWith('Player:') ||
+      trimmed.startsWith('Players.') ||
+      trimmed.startsWith('Players:') ||
+      trimmed.startsWith('InitialItems.') ||
+      trimmed.startsWith('InitialItems:') ||
+      trimmed.startsWith('Input:') ||
+      trimmed.startsWith('Input.') ||
+      trimmed.startsWith('Network:') ||
+      trimmed.startsWith('Network.') ||
+      trimmed.startsWith('Debug:') ||
+      trimmed.startsWith('Debug.') ||
+      trimmed.startsWith('Tween:') ||
+      trimmed.startsWith('Tween.') ||
+      trimmed.startsWith('Teams:') ||
+      trimmed.startsWith('Teams.') ||
+      trimmed.startsWith('Sound:') ||
+      trimmed.startsWith('Sound.') ||
+      trimmed.startsWith('Lighting:') ||
+      trimmed.startsWith('Lighting.') ||
+      trimmed.startsWith('Camera:') ||
+      trimmed.startsWith('Camera.') ||
+      trimmed.startsWith('Debris:') ||
+      trimmed.startsWith('Debris.') ||
+      trimmed.startsWith('JSON.') ||
+      trimmed.startsWith('entity:') ||
+      trimmed.startsWith('entity.') ||
+      trimmed.startsWith('delay(') ||
+      trimmed.startsWith('spawn(') ||
+      trimmed.startsWith('wait(') ||
+      trimmed.startsWith('setTimeout(') ||
+      trimmed.startsWith('setInterval(') ||
+      trimmed.startsWith('local ') ||
+      trimmed.startsWith('function ') ||
+      trimmed.startsWith('if ') ||
+      trimmed.startsWith('for ') ||
+      trimmed.startsWith('while ') ||
+      trimmed.startsWith('print(')
+    );
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (readingHtml) {
+      const isExplicitEnd =
+        trimmed.startsWith('@HTML.end') ||
+        trimmed.startsWith('@END') ||
+        trimmed.startsWith('@LUA') ||
+        trimmed.startsWith('-- Lua') ||
+        trimmed.startsWith('-- LUA') ||
+        trimmed.startsWith('--Lua');
+
+      if (isExplicitEnd && tagDepth <= 0) {
+        readingHtml = false;
+        if (!trimmed.startsWith('@')) {
+          luaLines.push(line);
+        }
+        continue;
+      }
+
+      if (tagDepth <= 0 && isLuaStartLine(trimmed) && !trimmed.startsWith('<')) {
+        readingHtml = false;
+        luaLines.push(line);
+        continue;
+      }
+
+      const diff = countTags(trimmed);
+      tagDepth = Math.max(0, tagDepth + diff);
+
+      htmlLines.push(line);
+
+      if (tagDepth === 0 && i + 1 < lines.length) {
+        const nextTrimmed = lines[i + 1].trim();
+        const nextIsLua =
+          isLuaStartLine(nextTrimmed) ||
+          nextTrimmed.startsWith('--') ||
+          nextTrimmed.startsWith('@LUA') ||
+          nextTrimmed.startsWith('@HTML.end');
+
+        if (nextIsLua) {
+          readingHtml = false;
+        }
+      }
+    } else {
+      luaLines.push(line);
+    }
+  }
+
+  const html = htmlLines.join('\n').trim();
+  const luaCode = (beforeMarker.trim() + '\n' + luaLines.join('\n')).trim();
+
+  return { html, luaCode };
+}
+
+/**
+ * Sanitizes HTML to prevent dangerous XSS/iframe escapes while preserving valid UI elements & inline styling
+ */
+export function sanitizeGuiHtml(rawHtml: string): string {
+  if (!rawHtml) return '';
+
+  let clean = rawHtml.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
+  clean = clean.replace(/<\/?(iframe|frame|object|embed|form|meta|base)\b[^>]*>/gi, '');
+  clean = clean.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  clean = clean.replace(/href\s*=\s*["']?javascript:[^"'>\s]+/gi, '');
+
+  return clean;
+}
+
+/**
+ * Pins a GUI element inside the overlay container to a responsive position
+ */
+export function pinGuiElement(elementId: string, positionAnchor: string) {
+  const targetId = String(elementId || '').replace(/^#/, '');
+  const applyPin = (el: HTMLElement) => {
+    el.style.position = 'absolute';
+    el.style.zIndex = '990';
+    el.style.pointerEvents = 'auto';
+    el.style.maxWidth = '100%';
+    el.style.maxHeight = '100%';
+    el.style.boxSizing = 'border-box';
+
+    el.style.top = 'auto';
+    el.style.bottom = 'auto';
+    el.style.left = 'auto';
+    el.style.right = 'auto';
+    el.style.transform = 'none';
+
+    const anchor = (positionAnchor || 'center').toLowerCase().trim().replace(/_/g, '-');
+
+    switch (anchor) {
+      case 'top-right':
+      case 'topright':
+        el.style.top = '20px';
+        el.style.right = '20px';
+        break;
+      case 'top-left':
+      case 'topleft':
+        el.style.top = '20px';
+        el.style.left = '20px';
+        break;
+      case 'top-center':
+      case 'topcenter':
+        el.style.top = '20px';
+        el.style.left = '50%';
+        el.style.transform = 'translateX(-50%)';
+        break;
+      case 'bottom-right':
+      case 'bottomright':
+        el.style.bottom = '80px';
+        el.style.right = '20px';
+        break;
+      case 'bottom-left':
+      case 'bottomleft':
+        el.style.bottom = '80px';
+        el.style.left = '20px';
+        break;
+      case 'bottom-center':
+      case 'bottomcenter':
+        el.style.bottom = '80px';
+        el.style.left = '50%';
+        el.style.transform = 'translateX(-50%)';
+        break;
+      case 'left-center':
+      case 'leftcenter':
+        el.style.top = '50%';
+        el.style.left = '20px';
+        el.style.transform = 'translateY(-50%)';
+        break;
+      case 'right-center':
+      case 'rightcenter':
+        el.style.top = '50%';
+        el.style.right = '20px';
+        el.style.transform = 'translateY(-50%)';
+        break;
+      case 'center':
+      default:
+        el.style.top = '50%';
+        el.style.left = '50%';
+        el.style.transform = 'translate(-50%, -50%)';
+        break;
+    }
+  };
+
+  const el = document.getElementById(targetId);
+  if (el) {
+    applyPin(el);
+  } else {
+    setTimeout(() => {
+      const retryEl = document.getElementById(targetId);
+      if (retryEl) applyPin(retryEl);
+    }, 50);
+  }
+}
+
+
+export type GuiKind = 'screen' | 'frame' | 'label' | 'button' | 'image' | 'imagebutton' | 'input' | 'billboard' | 'message' | 'hint';
+
+export const getGuiOverlayContainer = (): HTMLElement | null =>
+  typeof document === 'undefined' ? null : document.getElementById('guiOverlayContainer');
+
+const cssLength = (v: any): string => {
+  if (typeof v === 'number') return `${v}px`;
+  const str = String(v ?? '').trim();
+  return /^-?\d+(\.\d+)?$/.test(str) ? `${str}px` : str;
+};
+
+/** Reads {x,y} / vec3 / array / "a,b" into two CSS lengths. */
+const cssPair = (v: any): [string, string] | null => {
+  if (v === null || v === undefined) return null;
+  const t = luaToJs(v);
+  if (Array.isArray(t)) return [cssLength(t[0] ?? 0), cssLength(t[1] ?? 0)];
+  if (t && typeof t === 'object') return [cssLength(t.x ?? t.X ?? 0), cssLength(t.y ?? t.Y ?? 0)];
+  if (typeof t === 'string' && t.includes(',')) { const [a, b] = t.split(','); return [cssLength(a), cssLength(b)]; }
+  return null;
+};
+
+const withAlpha = (hex: string, transparency: number): string => {
+  const c = hex.replace('#', '');
+  const full = c.length === 3 ? c.split('').map(ch => ch + ch).join('') : c.padEnd(6, '0');
+  const r = parseInt(full.slice(0, 2), 16), g = parseInt(full.slice(2, 4), 16), b = parseInt(full.slice(4, 6), 16);
+  return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, 1 - transparency))})`;
+};
+
+const applyAnchor = (el: HTMLElement, anchor: string) => {
+  const a = String(anchor || 'center').toLowerCase().trim().replace(/[_\s]/g, '-');
+  el.style.position = 'absolute';
+  el.style.top = el.style.bottom = el.style.left = el.style.right = 'auto';
+  el.style.transform = 'none';
+  const v = a.includes('top') ? 'top' : a.includes('bottom') ? 'bottom' : 'middle';
+  const h = a.includes('left') ? 'left' : a.includes('right') ? 'right' : 'center';
+  if (v === 'top') el.style.top = '12px'; else if (v === 'bottom') el.style.bottom = '12px'; else el.style.top = '50%';
+  if (h === 'left') el.style.left = '12px'; else if (h === 'right') el.style.right = '12px'; else el.style.left = '50%';
+  const tx = h === 'center' ? '-50%' : '0', ty = v === 'middle' ? '-50%' : '0';
+  if (tx !== '0' || ty !== '0') el.style.transform = `translate(${tx}, ${ty})`;
+};
+
+/** Sets one logical property (text/color/size/position/...) on a GUI element created by createGuiElement. */
+export function setGuiElementProp(el: HTMLElement, key: string, value: any) {
+  const d = el.dataset;
+  switch (key) {
+    case 'text':
+      if (el instanceof HTMLInputElement) el.value = String(value ?? '');
+      else el.textContent = String(value ?? '');
+      break;
+    case 'placeholder': if (el instanceof HTMLInputElement) el.placeholder = String(value ?? ''); break;
+    case 'textColor': el.style.color = resolveColorHex(value, '#ffffff'); break;
+    case 'textSize': el.style.fontSize = cssLength(value); break;
+    case 'color':
+    case 'transparency': {
+      if (key === 'color') d.bg = resolveColorHex(value, '#ffffff');
+      else d.bgAlpha = String(Math.max(0, Math.min(1, Number(value) || 0)));
+      if (d.bg !== undefined || d.bgAlpha !== undefined) el.style.background = withAlpha(d.bg || '#ffffff', Number(d.bgAlpha ?? 0));
+      break;
+    }
+    case 'borderColor': el.style.border = `2px solid ${resolveColorHex(value, '#000000')}`; break;
+    case 'cornerRadius': el.style.borderRadius = cssLength(value); break;
+    case 'zIndex': el.style.zIndex = String(Number(value) || 0); break;
+    case 'visible': el.style.display = value ? '' : 'none'; break;
+    case 'anchor': applyAnchor(el, String(value)); break;
+    case 'position': {
+      const p = cssPair(value);
+      if (p) { el.style.position = 'absolute'; el.style.left = p[0]; el.style.top = p[1]; el.style.right = el.style.bottom = 'auto'; }
+      break;
+    }
+    case 'size': {
+      const p = cssPair(value);
+      if (p) { el.style.width = p[0]; el.style.height = p[1]; }
+      break;
+    }
+    case 'image': {
+      const raw = String(value ?? '').trim();
+      const paint = (url: string) => {
+        el.style.backgroundImage = url ? `url("${url.replace(/"/g, '%22')}")` : '';
+        el.style.backgroundSize = 'contain';
+        el.style.backgroundRepeat = 'no-repeat';
+        el.style.backgroundPosition = 'center';
+      };
+      if (!raw) {
+        paint('');
+      } else {
+        resolveBricklaAsset(raw).then(u => {
+          if (u) {
+            paint(u);
+          } else {
+            console.warn(`[Gui] Could not resolve asset "${raw}" for image`);
+          }
+        }).catch(() => {});
+      }
+      break;
+    }
+  }
+}
+
+/**
+ * Creates a GUI element inside `parentEl` (default: the guiOverlayContainer, so a session reset cleans it up).
+ * Every direct child of the overlay gets pointer-events:auto, the container itself ignores the mouse.
+ */
+export function createGuiElement(kind: GuiKind, props: Record<string, any>, parentEl?: HTMLElement | null): HTMLElement | null {
+  if (typeof document === 'undefined') return null;
+  const host = parentEl || getGuiOverlayContainer();
+  if (!host) return null;
+  const tag = kind === 'input' ? 'input' : kind === 'button' || kind === 'imagebutton' ? 'button' : 'div';
+  const el = document.createElement(tag) as HTMLElement;
+  const id = String(props.id || `gui_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`).replace(/^#/, '');
+  el.id = id;
+  el.style.boxSizing = 'border-box';
+  el.style.position = 'absolute';
+  el.style.pointerEvents = kind === 'screen' ? 'none' : 'auto';
+  el.style.fontFamily = 'Arial, sans-serif';
+  el.style.overflow = 'hidden';
+
+  switch (kind) {
+    case 'screen':
+      el.style.inset = '0';
+      el.style.width = '100%';
+      el.style.height = '100%';
+      break;
+    case 'frame':
+      el.style.width = '200px'; el.style.height = '120px';
+      el.style.background = 'rgba(0,0,0,0.5)';
+      break;
+    case 'label':
+      el.style.width = '200px'; el.style.height = '30px';
+      el.style.color = '#fff'; el.style.fontSize = '16px'; el.style.display = 'flex';
+      el.style.alignItems = 'center'; el.style.justifyContent = 'center'; el.style.textAlign = 'center';
+      el.style.pointerEvents = 'none';
+      break;
+    case 'button':
+    case 'imagebutton':
+      el.style.width = '120px'; el.style.height = '36px';
+      el.style.color = '#fff'; el.style.fontSize = '15px'; el.style.cursor = 'pointer';
+      el.style.background = kind === 'button' ? 'rgba(40,40,40,0.9)' : 'transparent';
+      el.style.border = kind === 'button' ? '2px solid #000' : 'none';
+      el.style.borderRadius = '4px';
+      break;
+    case 'image':
+      el.style.width = '100px'; el.style.height = '100px';
+      break;
+    case 'input':
+      el.style.width = '200px'; el.style.height = '30px';
+      el.style.background = '#000'; el.style.color = '#fff'; el.style.border = '1px solid #666';
+      el.style.padding = '0 8px'; el.style.fontSize = '15px';
+      break;
+    case 'billboard':
+      el.style.width = '160px'; el.style.height = '50px';
+      el.style.color = '#fff'; el.style.fontSize = '16px'; el.style.fontWeight = 'bold';
+      el.style.textShadow = '1px 1px 2px #000'; el.style.textAlign = 'center';
+      el.style.display = 'none';
+      el.style.pointerEvents = 'none';
+      break;
+    case 'message':
+      el.style.left = '0'; el.style.right = '0'; el.style.top = '30%'; el.style.padding = '16px';
+      el.style.background = 'rgba(0,0,0,0.65)'; el.style.color = '#fff'; el.style.fontSize = '26px';
+      el.style.fontWeight = 'bold'; el.style.textAlign = 'center'; el.style.pointerEvents = 'none';
+      break;
+    case 'hint':
+      el.style.left = '0'; el.style.right = '0'; el.style.top = '0'; el.style.padding = '7px 16px';
+      el.style.background = 'rgba(0,0,0,0.75)'; el.style.color = '#fff'; el.style.fontSize = '14px';
+      el.style.fontWeight = 'bold'; el.style.textAlign = 'center'; el.style.pointerEvents = 'none';
+      break;
+  }
+
+  const order = ['color', 'transparency', 'textColor', 'textSize', 'borderColor', 'cornerRadius', 'zIndex', 'size', 'position', 'anchor', 'image', 'placeholder', 'text'];
+  const merged: Record<string, any> = { ...props };
+  if (merged.backgroundColor !== undefined && merged.color === undefined) merged.color = merged.backgroundColor;
+  if (merged.backgroundTransparency !== undefined && merged.transparency === undefined) merged.transparency = merged.backgroundTransparency;
+  order.forEach(k => { if (merged[k] !== undefined) setGuiElementProp(el, k, merged[k]); });
+  if (merged.visible === false) setGuiElementProp(el, 'visible', false);
+  host.appendChild(el);
+  return el;
+}
+
+/**
+ * Creates the Gui API object exposed to Lua scripts
+ */
+export function createGuiApi() {
+  const guiObj: any = {
+    _id: 'GuiApi',
+    _isSystemObject: true
+  };
+
+  const setTextImpl = (id: any, text: any) => {
+    const targetId = String(id || '').replace(/^#/, '');
+    if (!targetId) return;
+    const str = String(text ?? '');
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.textContent = str;
+    } else {
+      setTimeout(() => {
+        const retryEl = document.getElementById(targetId);
+        if (retryEl) retryEl.textContent = str;
+      }, 50);
+    }
+  };
+
+  const getTextImpl = (id: any): string => {
+    const targetId = String(id || '').replace(/^#/, '');
+    if (!targetId) return '';
+    const el = document.getElementById(targetId);
+    return el ? (el.textContent ?? '') : '';
+  };
+
+  const setVisibleImpl = (id: any, visible: any) => {
+    const targetId = String(id || '').replace(/^#/, '');
+    if (!targetId) return;
+    const isVis = visible !== undefined ? Boolean(visible) : true;
+    const apply = (el: HTMLElement) => {
+      el.style.display = isVis ? '' : 'none';
+    };
+    const el = document.getElementById(targetId);
+    if (el) {
+      apply(el);
+    } else {
+      setTimeout(() => {
+        const retryEl = document.getElementById(targetId);
+        if (retryEl) apply(retryEl);
+      }, 50);
+    }
+  };
+
+  const setStyleImpl = (id: any, property: any, value: any) => {
+    const targetId = String(id || '').replace(/^#/, '');
+    const prop = String(property || '');
+    if (!targetId || !prop) return;
+    let val = String(value ?? '');
+    if (prop === 'position' && val === 'fixed') val = 'absolute';
+    if (prop === 'width' && val === '100vw') val = '100%';
+    if (prop === 'height' && val === '100vh') val = '100%';
+
+    const apply = (el: HTMLElement) => {
+      (el.style as any)[prop] = val;
+    };
+    const el = document.getElementById(targetId);
+    if (el) {
+      apply(el);
+    } else {
+      setTimeout(() => {
+        const retryEl = document.getElementById(targetId);
+        if (retryEl) apply(retryEl);
+      }, 50);
+    }
+  };
+
+  const setValueImpl = (id: any, value: any) => {
+    const targetId = String(id || '').replace(/^#/, '');
+    if (!targetId) return;
+    const str = String(value ?? '');
+    const el = document.getElementById(targetId) as HTMLInputElement | null;
+    if (el) {
+      el.value = str;
+    } else {
+      setTimeout(() => {
+        const retryEl = document.getElementById(targetId) as HTMLInputElement | null;
+        if (retryEl) retryEl.value = str;
+      }, 50);
+    }
+  };
+
+  const getValueImpl = (id: any): string => {
+    const targetId = String(id || '').replace(/^#/, '');
+    if (!targetId) return '';
+    const el = document.getElementById(targetId) as HTMLInputElement | null;
+    return el ? (el.value ?? '') : '';
+  };
+
+  const onImpl = (id: any, event: any, callback: any) => {
+    const targetId = String(id || '').replace(/^#/, '');
+    const evt = String(event || 'click').toLowerCase();
+    if (!targetId || typeof callback !== 'function') return;
+
+    const attachListener = () => {
+      const el = document.getElementById(targetId);
+      if (!el) return false;
+
+      el.style.pointerEvents = 'auto';
+
+      if (!activeSession.guiListeners) activeSession.guiListeners = [];
+      const existing = activeSession.guiListeners.find(
+        (l: any) => l.elementId === targetId && l.eventName === evt && l.rawCallback === callback
+      );
+      if (existing) return true;
+
+      const handler = (e: Event) => {
+        e.stopPropagation();
+        callLuaCallback(callback, {
+          type: evt,
+          targetId,
+          value: (el as HTMLInputElement).value ?? ''
+        });
+      };
+
+      el.addEventListener(evt, handler);
+      activeSession.guiListeners.push({
+        elementId: targetId,
+        eventName: evt,
+        handler,
+        rawCallback: callback
+      });
+      return true;
+    };
+
+    if (!attachListener()) {
+      setTimeout(() => {
+        if (!attachListener()) {
+          setTimeout(attachListener, 150);
+        }
+      }, 50);
+    }
+  };
+
+  const pinImpl = (id: any, position: any) => {
+    const targetId = String(id || '').replace(/^#/, '');
+    const pos = String(position || 'center');
+    if (!targetId) return;
+    pinGuiElement(targetId, pos);
+  };
+
+  const sendNotificationImpl = (titleArg: any, textArg?: any, imageArg?: any, durationArg?: any, callbackArg?: any) => {
+    const title = String(titleArg ?? '').trim();
+    const text = String(textArg ?? '').trim();
+    if (!title && !text) return;
+    const image = imageArg ? String(imageArg) : '';
+    const durSec = Math.max(1, Number(durationArg ?? 5) || 5);
+    const onClick = typeof callbackArg === 'function' ? () => callLuaCallback(callbackArg) : undefined;
+
+    if (activeSession.onSendNotification) {
+      activeSession.onSendNotification({
+        title: title || 'Notification',
+        text,
+        image,
+        duration: durSec,
+        onClick
+      });
+      return;
+    }
+
+    if (typeof document === 'undefined') return;
+    let container = document.getElementById('brickla_gui_notifications');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'brickla_gui_notifications';
+      container.style.position = 'fixed';
+      container.style.bottom = '40px';
+      container.style.right = '5px';
+      container.style.display = 'flex';
+      container.style.flexDirection = 'column-reverse';
+      container.style.gap = '5px';
+      container.style.zIndex = '99999';
+      container.style.pointerEvents = 'none';
+      document.body.appendChild(container);
+    }
+
+    const toast = document.createElement('div');
+    toast.style.width = '200px';
+    toast.style.height = '70px';
+    toast.style.backgroundColor = 'rgba(0, 0, 0, 0.72)';
+    toast.style.border = '2px solid rgba(255, 255, 255, 0.22)';
+    toast.style.borderRadius = '6px';
+    toast.style.position = 'relative';
+    toast.style.boxSizing = 'border-box';
+    toast.style.fontFamily = 'Arial, sans-serif';
+    toast.style.color = '#ffffff';
+    toast.style.pointerEvents = 'auto';
+    toast.style.cursor = onClick ? 'pointer' : 'default';
+    toast.style.transition = 'transform 0.2s linear, opacity 0.2s linear';
+    toast.style.transform = 'translateX(215px)';
+    toast.style.overflow = 'hidden';
+
+    const safeTitle = (title || 'Notification').replace(/</g, '&lt;');
+    const safeText = text.replace(/</g, '&lt;');
+
+    if (image) {
+      toast.innerHTML = `
+        <img src="${image.replace(/"/g, '&quot;')}" style="position:absolute;left:10px;top:10px;width:50px;height:50px;object-fit:cover;border-radius:2px;" />
+        <div style="position:absolute;left:70px;top:12px;width:124px;height:20px;font-weight:bold;font-size:16px;color:#f7f7f7;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${safeTitle}</div>
+        <div style="position:absolute;left:70px;top:34px;width:124px;height:30px;font-size:13px;line-height:1.15;color:#ebebeb;overflow:hidden;">${safeText}</div>
+      `;
+    } else {
+      toast.innerHTML = `
+        <div style="position:absolute;left:10px;top:12px;width:180px;height:20px;font-weight:bold;font-size:17px;color:#f7f7f7;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${safeTitle}</div>
+        <div style="position:absolute;left:10px;top:34px;width:180px;height:30px;font-size:13px;line-height:1.15;color:#ebebeb;text-align:center;overflow:hidden;">${safeText}</div>
+      `;
+    }
+
+    if (onClick) {
+      toast.onclick = () => {
+        onClick();
+        toast.remove();
+      };
+    }
+
+    container.appendChild(toast);
+    requestAnimationFrame(() => {
+      toast.style.transform = 'translateX(0)';
+    });
+
+    const timer = setTimeout(() => {
+      toast.style.transform = 'translateX(215px)';
+      setTimeout(() => {
+        toast.remove();
+        if (container && container.childNodes.length === 0) {
+          container.remove();
+        }
+      }, 220);
+    }, durSec * 1000);
+    activeSession.activeTimers.push(timer);
+  };
+
+  const notifyImpl = (arg1: any, arg2?: any, arg3?: any, arg4?: any, arg5?: any) => {
+    // Support both Gui:notify("Text", 5) and Gui:notify("Title", "Text", "image", 5, cb)
+    if (typeof arg2 === 'string' && isNaN(Number(arg2))) {
+      sendNotificationImpl(arg1, arg2, arg3, arg4, arg5);
+    } else {
+      const lang = typeof localStorage !== 'undefined' ? localStorage.getItem('brickla-lang') : 'pt';
+      const defaultTitle = lang === 'en' ? 'Notification' : 'Notificação';
+      sendNotificationImpl(defaultTitle, arg1, '', arg2, arg3);
+    }
+  };
+
+  const hintImpl = (text: any, duration?: any) => {
+    if (typeof document === 'undefined') return;
+    const msg = String(text ?? '');
+    const durSec = Math.max(1, Number(duration ?? 5) || 5);
+
+    let hintEl = document.getElementById('brickla_gui_hint');
+    if (!hintEl) {
+      hintEl = document.createElement('div');
+      hintEl.id = 'brickla_gui_hint';
+      hintEl.style.position = 'fixed';
+      hintEl.style.top = '0';
+      hintEl.style.left = '0';
+      hintEl.style.right = '0';
+      hintEl.style.backgroundColor = 'rgba(0, 0, 0, 0.75)';
+      hintEl.style.color = '#ffffff';
+      hintEl.style.fontFamily = 'Arial, sans-serif';
+      hintEl.style.fontSize = '14px';
+      hintEl.style.fontWeight = 'bold';
+      hintEl.style.textAlign = 'center';
+      hintEl.style.padding = '7px 16px';
+      hintEl.style.zIndex = '99998';
+      hintEl.style.borderBottom = '1px solid rgba(255, 255, 255, 0.2)';
+      hintEl.style.pointerEvents = 'none';
+      hintEl.style.textShadow = '1px 1px 2px #000';
+      hintEl.style.transition = 'opacity 0.25s ease';
+      document.body.appendChild(hintEl);
+    }
+
+    hintEl.innerText = msg;
+    hintEl.style.opacity = '1';
+
+    const prevHintTimer = (hintEl as any)._hideTimer;
+    if (prevHintTimer) clearTimeout(prevHintTimer);
+    const timer = setTimeout(() => {
+      if (hintEl) {
+        hintEl.style.opacity = '0';
+        setTimeout(() => hintEl?.remove(), 300);
+      }
+    }, durSec * 1000);
+    (hintEl as any)._hideTimer = timer;
+    activeSession.activeTimers.push(timer);
+  };
+
+  const announceImpl = (text: any, duration?: any) => {
+    if (typeof document === 'undefined') return;
+    const msg = String(text ?? '');
+    if (!msg) return;
+    const durSec = Math.max(1, Number(duration ?? 4) || 4);
+
+    let announceEl = document.getElementById('brickla_gui_announce');
+    if (!announceEl) {
+      announceEl = document.createElement('div');
+      announceEl.id = 'brickla_gui_announce';
+      announceEl.style.position = 'fixed';
+      announceEl.style.top = '50%';
+      announceEl.style.left = '50%';
+      announceEl.style.transform = 'translate(-50%, -50%)';
+      announceEl.style.minWidth = '360px';
+      announceEl.style.maxWidth = '85vw';
+      announceEl.style.backgroundColor = 'rgba(50, 50, 50, 0.85)';
+      announceEl.style.border = '2px solid rgba(25, 25, 25, 0.9)';
+      announceEl.style.borderRadius = '4px';
+      announceEl.style.color = '#ffffff';
+      announceEl.style.fontFamily = 'Arial, sans-serif';
+      announceEl.style.fontSize = '28px';
+      announceEl.style.fontWeight = 'bold';
+      announceEl.style.textAlign = 'center';
+      announceEl.style.padding = '20px 32px';
+      announceEl.style.zIndex = '99998';
+      announceEl.style.pointerEvents = 'none';
+      announceEl.style.textShadow = '-1.5px -1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px 1.5px 0 #000';
+      announceEl.style.transition = 'opacity 0.25s ease';
+      document.body.appendChild(announceEl);
+    }
+
+    announceEl.innerText = msg;
+    announceEl.style.opacity = '1';
+
+    const prevAnnounceTimer = (announceEl as any)._hideTimer;
+    if (prevAnnounceTimer) clearTimeout(prevAnnounceTimer);
+    const timer = setTimeout(() => {
+      if (announceEl) {
+        announceEl.style.opacity = '0';
+        setTimeout(() => announceEl?.remove(), 300);
+      }
+    }, durSec * 1000);
+    (announceEl as any)._hideTimer = timer;
+    activeSession.activeTimers.push(timer);
+  };
+
+  const promptImpl = (title: any, placeholder?: any, callback?: any) => {
+    if (typeof document === 'undefined') return;
+    const titleStr = String(title ?? 'Input');
+    const cb = typeof placeholder === 'function' ? placeholder : callback;
+    const phStr = typeof placeholder === 'function' ? '' : String(placeholder ?? '');
+
+    const existing = document.getElementById('brickla_gui_prompt');
+    if (existing) existing.remove();
+
+    const overlay = document.createElement('div');
+    overlay.id = 'brickla_gui_prompt';
+    overlay.style.position = 'fixed';
+    overlay.style.inset = '0';
+    overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.55)';
+    overlay.style.zIndex = '99999';
+    overlay.style.display = 'flex';
+    overlay.style.alignItems = 'center';
+    overlay.style.justifyContent = 'center';
+    overlay.style.pointerEvents = 'auto';
+
+    const box = document.createElement('div');
+    box.style.width = '360px';
+    box.style.maxWidth = '90vw';
+    box.style.backgroundColor = 'rgba(65, 65, 65, 0.95)';
+    box.style.border = '2px solid #222222';
+    box.style.borderRadius = '5px';
+    box.style.padding = '20px';
+    box.style.fontFamily = 'Arial, sans-serif';
+    box.style.color = '#ffffff';
+    box.style.display = 'flex';
+    box.style.flexDirection = 'column';
+    box.style.alignItems = 'center';
+    box.style.gap = '14px';
+
+    const label = document.createElement('div');
+    label.style.fontSize = '18px';
+    label.style.fontWeight = 'bold';
+    label.style.textAlign = 'center';
+    label.style.textShadow = '-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000';
+    label.innerText = titleStr;
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = phStr;
+    input.style.width = '100%';
+    input.style.padding = '8px 10px';
+    input.style.fontSize = '16px';
+    input.style.backgroundColor = '#000000';
+    input.style.color = '#ffffff';
+    input.style.border = '1px solid #666666';
+    input.style.borderRadius = '3px';
+    input.style.boxSizing = 'border-box';
+    input.style.fontFamily = 'Arial, sans-serif';
+
+    const btnRow = document.createElement('div');
+    btnRow.style.display = 'flex';
+    btnRow.style.gap = '12px';
+    btnRow.style.width = '100%';
+    btnRow.style.justifyContent = 'center';
+
+    const makeBtn = (txt: string) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerText = txt;
+      b.style.flex = '1';
+      b.style.padding = '10px 0';
+      b.style.backgroundColor = '#000000';
+      b.style.border = '2px solid #000000';
+      b.style.borderRadius = '5px';
+      b.style.color = '#ffffff';
+      b.style.fontFamily = 'Arial, sans-serif';
+      b.style.fontSize = '16px';
+      b.style.fontWeight = 'bold';
+      b.style.cursor = 'pointer';
+      b.onmouseenter = () => { b.style.borderColor = '#ff0000'; };
+      b.onmouseleave = () => { b.style.borderColor = '#000000'; };
+      return b;
+    };
+
+    const okBtn = makeBtn('OK');
+    const cancelBtn = makeBtn('Cancelar');
+
+    const submit = () => {
+      const val = input.value;
+      overlay.remove();
+      if (typeof cb === 'function') {
+        callLuaCallback(cb, val);
+      }
+    };
+
+    okBtn.onclick = submit;
+    cancelBtn.onclick = () => overlay.remove();
+    input.onkeydown = (e) => {
+      if (e.key === 'Enter') submit();
+      if (e.key === 'Escape') overlay.remove();
+    };
+
+    btnRow.appendChild(okBtn);
+    btnRow.appendChild(cancelBtn);
+    box.appendChild(label);
+    box.appendChild(input);
+    box.appendChild(btnRow);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    setTimeout(() => input.focus(), 30);
+  };
+
+  const clearAllImpl = () => {
+    if (typeof document === 'undefined') return;
+    const container = document.getElementById('guiOverlayContainer');
+    if (container) container.innerHTML = '';
+    ['brickla_gui_notifications', 'brickla_gui_hint', 'brickla_gui_announce', 'brickla_gui_prompt'].forEach(id => {
+      document.getElementById(id)?.remove();
+    });
+  };
+
+  const removeImpl = (id: any) => {
+    const targetId = String(id || '').replace(/^#/, '');
+    if (!targetId) return;
+    const el = document.getElementById(targetId);
+    if (el) el.remove();
+  };
+
+  const getImpl = (id: any) => {
+    const targetId = String(id || '').replace(/^#/, '');
+    const elemProxy: any = {
+      _id: `GuiElement_${targetId}`,
+      _isSystemObject: true,
+      id: targetId
+    };
+
+    elemProxy.setText = bindGuiMethod(elemProxy, (text: any) => setTextImpl(targetId, text));
+    elemProxy.setHtml = elemProxy.setText;
+    elemProxy.getText = bindGuiMethod(elemProxy, () => getTextImpl(targetId));
+    elemProxy.setVisible = bindGuiMethod(elemProxy, (vis: any) => setVisibleImpl(targetId, vis));
+    elemProxy.show = bindGuiMethod(elemProxy, () => setVisibleImpl(targetId, true));
+    elemProxy.hide = bindGuiMethod(elemProxy, () => setVisibleImpl(targetId, false));
+    elemProxy.setStyle = bindGuiMethod(elemProxy, (prop: any, val: any) => setStyleImpl(targetId, prop, val));
+    elemProxy.setValue = bindGuiMethod(elemProxy, (val: any) => setValueImpl(targetId, val));
+    elemProxy.getValue = bindGuiMethod(elemProxy, () => getValueImpl(targetId));
+    elemProxy.setImage = bindGuiMethod(elemProxy, (u: any) => {
+      const el = document.getElementById(targetId);
+      if (el) setGuiElementProp(el, 'image', u);
+    });
+    elemProxy.on = bindGuiMethod(elemProxy, (evt: any, cb: any) => onImpl(targetId, evt, cb));
+    elemProxy.onClick = bindGuiMethod(elemProxy, (cb: any) => onImpl(targetId, 'click', cb));
+    elemProxy.pin = bindGuiMethod(elemProxy, (pos: any) => pinImpl(targetId, pos));
+    elemProxy.remove = bindGuiMethod(elemProxy, () => removeImpl(targetId));
+
+    return elemProxy;
+  };
+
+  guiObj.setText = bindGuiMethod(guiObj, setTextImpl);
+  guiObj.getText = bindGuiMethod(guiObj, getTextImpl);
+  guiObj.setVisible = bindGuiMethod(guiObj, setVisibleImpl);
+  guiObj.show = bindGuiMethod(guiObj, (id: any) => setVisibleImpl(id, true));
+  guiObj.hide = bindGuiMethod(guiObj, (id: any) => setVisibleImpl(id, false));
+  guiObj.setStyle = bindGuiMethod(guiObj, setStyleImpl);
+  guiObj.setValue = bindGuiMethod(guiObj, setValueImpl);
+  guiObj.getValue = bindGuiMethod(guiObj, getValueImpl);
+  guiObj.on = bindGuiMethod(guiObj, onImpl);
+  guiObj.onClick = bindGuiMethod(guiObj, (id: any, cb: any) => onImpl(id, 'click', cb));
+  guiObj.pin = bindGuiMethod(guiObj, pinImpl);
+  guiObj.remove = bindGuiMethod(guiObj, removeImpl);
+  guiObj.notify = bindGuiMethod(guiObj, notifyImpl);
+  guiObj.sendNotification = bindGuiMethod(guiObj, sendNotificationImpl);
+  guiObj.hint = bindGuiMethod(guiObj, hintImpl);
+  guiObj.announce = bindGuiMethod(guiObj, announceImpl);
+  guiObj.prompt = bindGuiMethod(guiObj, promptImpl);
+  guiObj.clearAll = bindGuiMethod(guiObj, clearAllImpl);
+  guiObj.get = bindGuiMethod(guiObj, getImpl);
+
+  // Gui:create("screen" | "frame" | "label" | "button" | "image" | "input", props) -> element proxy (same API as Gui:get(id))
+  const KIND_ALIASES: Record<string, GuiKind> = {
+    screen: 'screen', screengui: 'screen', frame: 'frame', label: 'label', textlabel: 'label', button: 'button',
+    textbutton: 'button', image: 'image', imagelabel: 'image', imagebutton: 'imagebutton', input: 'input', textbox: 'input'
+  };
+  guiObj.create = bindGuiMethod(guiObj, (kindArg: any, propsArg?: any) => {
+    const kind = KIND_ALIASES[String(kindArg ?? 'frame').toLowerCase()];
+    if (!kind) return null;
+    const props = luaToJs(propsArg) || {};
+    let host: HTMLElement | null = null;
+    const parent = props.parent;
+    if (typeof parent === 'string') host = document.getElementById(parent.replace(/^#/, ''));
+    else if (parent?._guiEl) host = parent._guiEl;
+    else if (parent?.id && typeof parent.id === 'string') host = document.getElementById(parent.id);
+    const el = createGuiElement(kind, props, host);
+    if (!el) return null;
+    const proxy = getImpl(el.id);
+    proxy.setSize = bindGuiMethod(proxy, (...a: any[]) => setGuiElementProp(el, 'size', a.length > 1 ? { x: a[0], y: a[1] } : a[0]));
+    proxy.setPosition = bindGuiMethod(proxy, (...a: any[]) => setGuiElementProp(el, 'position', a.length > 1 ? { x: a[0], y: a[1] } : a[0]));
+    proxy.setColor = bindGuiMethod(proxy, (c: any) => setGuiElementProp(el, 'color', c));
+    proxy.setImage = bindGuiMethod(proxy, (u: any) => setGuiElementProp(el, 'image', u));
+    proxy.destroy = proxy.remove;
+    return proxy;
+  });
+  guiObj.Create = guiObj.create;
+  // Raw HTML is not supported by this engine (only sanitised GuiScript blocks), so setHtml degrades to setText.
+  guiObj.setHtml = guiObj.setText;
+  guiObj.setImage = bindGuiMethod(guiObj, (id: any, url: any) => {
+    const el = document.getElementById(String(id || '').replace(/^#/, ''));
+    if (el) setGuiElementProp(el, 'image', url);
+  });
+
+  return guiObj;
+}

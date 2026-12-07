@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payments</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("payments.html","Payments");
+
+$("#app").innerHTML=`<h2>Payments</h2><div class="tools">Usuário: <select id="f" onchange="d()"><option value="0">Todos${U.map(x=>`<option value="${x[0]}">${x[1]}`).join("")}</select></div><div id="r"></div>`;
+function d(){const f=+$("#f").value;$("#r").innerHTML=tbl(["ID","User","Item","Amount","Status","Date"],PAY.filter(p=>!f||p[1]==f).map(p=>[p[0],ulink(p[1]),p[2],p[3],`<span class="pill ${p[4]}">${p[4]}</span>`,p[5]]))}d();</script></body></html>

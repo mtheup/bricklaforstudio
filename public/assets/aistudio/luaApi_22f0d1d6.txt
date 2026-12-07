@@ -1,0 +1,546 @@
+import * as fengari_module from 'fengari-web';
+const fengari = (fengari_module as any).default || fengari_module;
+import { Block } from '../types';
+import { createGameApi, activeSession, pushDevConsoleLog } from './GameApiBridge';
+import { parseGuiScriptSource, sanitizeGuiHtml } from './guiScriptEngine';
+
+export function runLuaScript(
+  scriptSource: string,
+  blocks: Block[],
+  updateBlocks: (action: 'add' | 'update' | 'delete', b: Block) => void,
+  logOutput: (msg: string) => void,
+  profileName = 'Player',
+  playerState?: {
+    getHealth: () => number;
+    setHealth: (h: number) => void;
+    getWalkSpeed: () => number;
+    setWalkSpeed: (s: number) => void;
+  },
+  currentBlock?: Block,
+  triggerEvent?: 'touch' | 'none'
+) {
+  const startTimeMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const scriptId = currentBlock?.id || 'command_line';
+  const scriptName = currentBlock?.name || 'CommandBar';
+  const parentName = currentBlock?.parentId || 'Workspace';
+  const isClientScript = parentName === 'GuiScripts' || parentName === 'InitialScripts' || parentName === 'InitialItems';
+  const logSource: 'client' | 'server' = isClientScript ? 'client' : 'server';
+
+  const emitLog = (msg: string, explicitType?: 'output' | 'info' | 'warning' | 'error') => {
+    pushDevConsoleLog(msg, explicitType, logSource, scriptName);
+    try {
+      logOutput(msg);
+    } catch {}
+  };
+
+  try {
+    const { lua, lualib, lauxlib, to_luastring, interop } = fengari as any;
+    const to_js = interop.tojs;
+
+    // Extract GuiScript HTML if present & render to overlay container
+    const { html, luaCode } = parseGuiScriptSource(scriptSource);
+
+    if (html && typeof document !== 'undefined') {
+      const container = document.getElementById('guiOverlayContainer');
+      if (container) {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = sanitizeGuiHtml(html);
+
+        const sanitizeElementStyles = (el: HTMLElement) => {
+          if (el && el.style) {
+            el.style.pointerEvents = 'auto';
+            el.style.maxWidth = '100%';
+            el.style.maxHeight = '100%';
+            el.style.boxSizing = 'border-box';
+            if (el.style.position === 'fixed') {
+              el.style.position = 'absolute';
+            }
+            if (el.style.width === '100vw') {
+              el.style.width = '100%';
+            }
+            if (el.style.height === '100vh') {
+              el.style.height = '100%';
+            }
+          }
+          if (el && el.children) {
+            Array.from(el.children).forEach((child: any) => sanitizeElementStyles(child));
+          }
+        };
+
+        Array.from(wrapper.children).forEach((child: any) => {
+          sanitizeElementStyles(child);
+        });
+
+        while (wrapper.firstChild) {
+          container.appendChild(wrapper.firstChild);
+        }
+      }
+    }
+
+    // Transform `.local` property access (e.g. `Player.local`) into `._local` outside strings/comments
+    // because `local` is a reserved keyword in the Lua 5.3 parser.
+    const rawCode = luaCode || scriptSource;
+    const codeToExecute = rawCode.replace(
+      /(--\[\[[\s\S]*?\]\]|--[^\n]*|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\[\[[\s\S]*?\]\])|\.(\s*)local(?![a-zA-Z0-9_])/g,
+      (match, ignored) => (ignored ? match : '._local')
+    );
+
+    const L = lauxlib.luaL_newstate();
+    lualib.luaL_openlibs(L);
+    interop.luaopen_js(L);
+
+    // Infinite-loop watchdog. The old instruction counter allowed ~1.5 billion instructions (minutes of frozen tab)
+    // and was never reset between event callbacks. Now: a wall-clock budget per Lua entry point
+    // (script run, event handler, timer), restarted by callLuaCallback().
+    const WATCHDOG_MS = 2500;
+    const clock = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    activeSession.luaWatchdogStart = clock();
+    lua.lua_sethook(
+      L,
+      (LState: any) => {
+        if (clock() - (activeSession.luaWatchdogStart ?? 0) > WATCHDOG_MS) {
+          activeSession.luaWatchdogStart = clock();
+          lua.luaL_error(LState, to_luastring('Script execution timed out (possible infinite loop)'));
+        }
+      },
+      lua.LUA_MASKCOUNT,
+      10000
+    );
+
+    const formatLuaStackArgs = (LState: any): string => {
+      const n = lua.lua_gettop(LState);
+      const parts: string[] = [];
+      for (let i = 1; i <= n; i++) {
+        const val = to_js(LState, i);
+        if (val && typeof val === 'object' && (val._isVec3 || val._isColor || val._isEntity)) {
+          parts.push(val.toString());
+        } else {
+          lauxlib.luaL_tolstring(LState, i, null);
+          const str = fengari.to_jsstring(lua.lua_tostring(LState, -1));
+          lua.lua_pop(LState, 1);
+          parts.push(str);
+        }
+      }
+      return parts.join('\t');
+    };
+
+    // Overwrite print to log formatted output
+    lua.lua_pushjsfunction(L, (LState: any) => {
+      emitLog(formatLuaStackArgs(LState), 'output');
+      return 0;
+    });
+    lua.lua_setglobal(L, to_luastring('print'));
+
+    // Add Brickla warn(...) global function
+    lua.lua_pushjsfunction(L, (LState: any) => {
+      emitLog(`[Warn] ${formatLuaStackArgs(LState)}`, 'warning');
+      return 0;
+    });
+    lua.lua_setglobal(L, to_luastring('warn'));
+
+    // Let World:spawn("script", { source = ... }) execute the new script with the same runtime
+    activeSession.runLuaSource = (src: string, scriptBlock: Block) => {
+      const liveBlocks = Array.from(activeSession.wrappedBlocksMap.values()).map((e: any) => e._raw as Block).filter(Boolean);
+      const owner = liveBlocks.find(b => b.id === scriptBlock.parentId) || scriptBlock;
+      runLuaScript(src, liveBlocks, updateBlocks, logOutput, profileName, playerState, owner.id === scriptBlock.id ? scriptBlock : { ...scriptBlock, parentId: owner.id });
+    };
+
+    // Create Brickla API instance
+    const apiInstance = createGameApi(
+      blocks,
+      updateBlocks,
+      (msg: string) => emitLog(msg),
+      profileName,
+      playerState,
+      currentBlock,
+      triggerEvent
+    );
+
+    const hadTouchListeners = (apiInstance.entity?._events?.['touch']?.length || 0) > 0;
+    if (triggerEvent === 'touch' && hadTouchListeners) {
+      return;
+    }
+
+    // Helper to convert JS plain objects/arrays (e.g. from JSON.decode) to native 1-indexed Lua tables
+    const pushJsValueToLua = (LState: any, val: any, depth = 0) => {
+      if (depth > 20 || val === null || val === undefined) {
+        lua.lua_pushnil(LState);
+        return;
+      }
+      if (typeof val === 'boolean') {
+        lua.lua_pushboolean(LState, val ? 1 : 0);
+        return;
+      }
+      if (typeof val === 'number') {
+        lua.lua_pushnumber(LState, val);
+        return;
+      }
+      if (typeof val === 'string') {
+        lua.lua_pushstring(LState, to_luastring(val));
+        return;
+      }
+      if (val._isVec3 || val._isColor || val._isEntity) {
+        interop.push(LState, val);
+        return;
+      }
+      if (Array.isArray(val)) {
+        lua.lua_newtable(LState);
+        for (let i = 0; i < val.length; i++) {
+          pushJsValueToLua(LState, val[i], depth + 1);
+          lua.lua_rawseti(LState, -2, i + 1);
+        }
+        return;
+      }
+      if (typeof val === 'object') {
+        lua.lua_newtable(LState);
+        for (const k of Object.keys(val)) {
+          lua.lua_pushstring(LState, to_luastring(k));
+          pushJsValueToLua(LState, val[k], depth + 1);
+          lua.lua_rawset(LState, -3);
+        }
+        return;
+      }
+      interop.push(LState, val);
+    };
+
+    lua.lua_pushjsfunction(L, (LState: any) => {
+      const val = to_js(LState, 1);
+      pushJsValueToLua(LState, val, 0);
+      return 1;
+    });
+    lua.lua_setglobal(L, to_luastring('__brickla_to_lua'));
+
+    // Expose Brickla Core Globals
+    const globals = [
+      { name: 'World', obj: apiInstance.World },
+      { name: 'Player', obj: apiInstance.Player },
+      { name: 'Players', obj: apiInstance.Players || apiInstance.Player },
+      { name: 'Camera', obj: apiInstance.Camera },
+      { name: 'Lighting', obj: apiInstance.Lighting },
+      { name: 'Sound', obj: apiInstance.Sound },
+      { name: 'Debris', obj: apiInstance.Debris },
+      { name: 'Teams', obj: apiInstance.Teams },
+      { name: 'Tween', obj: apiInstance.Tween },
+      { name: 'Input', obj: apiInstance.Input },
+      { name: 'Gui', obj: apiInstance.Gui },
+      { name: 'vec3', obj: apiInstance.vec3 },
+      { name: 'color', obj: apiInstance.color },
+      { name: 'task', obj: apiInstance.task },
+      { name: 'Network', obj: apiInstance.Network },
+      { name: 'Debug', obj: apiInstance.Debug },
+      { name: 'JSON', obj: apiInstance.JSON },
+      { name: 'InitialItems', obj: apiInstance.InitialItems },
+      { name: 'delay', obj: apiInstance.delay },
+      { name: 'wait', obj: apiInstance.delay },
+      { name: 'spawn', obj: apiInstance.spawn },
+      { name: 'setTimeout', obj: apiInstance.setTimeout },
+      { name: 'setInterval', obj: apiInstance.setInterval },
+      { name: 'clearTimeout', obj: apiInstance.clearTimeout },
+      { name: 'clearInterval', obj: apiInstance.clearInterval }
+    ];
+
+    // Additional Brickla globals (Instance, Sky, Mouse, Modules, Selection, ...)
+    const known = new Set(globals.map(g => g.name).concat(['entity', 'tool', 'script', 'Players', 'Player']));
+    Object.keys(apiInstance).forEach(k => {
+      if (!known.has(k) && (apiInstance as any)[k]) globals.push({ name: k, obj: (apiInstance as any)[k] });
+    });
+
+    globals.forEach(({ name, obj }) => {
+      if (obj) {
+        interop.push(L, obj);
+        lua.lua_setglobal(L, to_luastring(name));
+      }
+    });
+
+    if (apiInstance.entity) {
+      interop.push(L, apiInstance.entity);
+      lua.lua_setglobal(L, to_luastring('entity'));
+      interop.push(L, apiInstance.entity);
+      lua.lua_setglobal(L, to_luastring('tool'));
+      interop.push(L, apiInstance.entity);
+      lua.lua_setglobal(L, to_luastring('Tool'));
+    }
+
+    const scriptObj = apiInstance.script || {
+      _isEntity: true,
+      id: currentBlock?.id || 'script',
+      name: currentBlock?.name || 'Script',
+      Name: currentBlock?.name || 'Script',
+      parent: apiInstance.entity,
+      Parent: apiInstance.entity
+    };
+    interop.push(L, scriptObj);
+    lua.lua_setglobal(L, to_luastring('script'));
+    interop.push(L, scriptObj);
+    lua.lua_setglobal(L, to_luastring('Script'));
+
+    // Brickla Lua Runtime Prelude:
+    // - Vector3 operator overloading (+, -, *, /, unary -, ==)
+    // - Automatic conversion of JS arrays/objects to 1-indexed Lua tables
+    // - Utilities: math.clamp, math.round, math.lerp, math.sign, table.find, table.clear, table.clone, table.create, string.split
+    const preludeScript = `
+      local toLua = _G.__brickla_to_lua
+      _G.__brickla_to_lua = nil
+
+      -- Math helpers
+      math.clamp = function(n, minVal, maxVal)
+        if n < minVal then return minVal end
+        if n > maxVal then return maxVal end
+        return n
+      end
+
+      math.round = function(n)
+        -- round half away from zero (math.floor(n + 0.5) rounded -2.5 to -2)
+        if n >= 0 then return math.floor(n + 0.5) end
+        return -math.floor(-n + 0.5)
+      end
+
+      math.lerp = function(a, b, t)
+        return a + (b - a) * t
+      end
+
+      math.sign = function(n)
+        if n > 0 then return 1 elseif n < 0 then return -1 else return 0 end
+      end
+
+      if not table.find then
+        table.find = function(t, val)
+          if type(t) ~= "table" then return nil end
+          for i, v in ipairs(t) do
+            if v == val then return i end
+          end
+          return nil
+        end
+      end
+
+      if not table.clear then
+        table.clear = function(t)
+          if type(t) == "table" then
+            for k in pairs(t) do t[k] = nil end
+          end
+        end
+      end
+
+      if not table.clone then
+        table.clone = function(t)
+          if type(t) ~= "table" then return t end
+          local res = {}
+          for k, v in pairs(t) do res[k] = v end
+          return res
+        end
+      end
+
+      if not table.create then
+        table.create = function(count, val)
+          local res = {}
+          for i = 1, count do res[i] = val end
+          return res
+        end
+      end
+
+      if not string.split then
+        -- plain-text separator (the old character-class pattern broke on ".", "%", "]", "^", "-" and
+        -- treated multi-char separators as a set of characters)
+        string.split = function(str, sep)
+          sep = sep or ","
+          local fields = {}
+          if sep == "" then
+            for ch in string.gmatch(str, ".") do fields[#fields + 1] = ch end
+            return fields
+          end
+          local start = 1
+          while true do
+            local i, j = string.find(str, sep, start, true)
+            if not i then
+              fields[#fields + 1] = string.sub(str, start)
+              break
+            end
+            fields[#fields + 1] = string.sub(str, start, i - 1)
+            start = j + 1
+          end
+          return fields
+        end
+      end
+
+      local function jsArrayToLua(arr)
+        if type(arr) == "table" then return arr end
+        if not arr then return {} end
+        local t = {}
+        local len = tonumber(arr.length) or 0
+        for i = 0, len - 1 do
+          t[i + 1] = arr[i]
+        end
+        return t
+      end
+
+      local jsMeta = debug and debug.getmetatable(_G.World)
+
+      if jsMeta then
+        local origIndex = jsMeta.__index
+        local isFnIndex = type(origIndex) == "function"
+
+        jsMeta.__index = function(u, k)
+          local v
+          if isFnIndex then
+            v = origIndex(u, k)
+          else
+            v = origIndex and origIndex[k]
+          end
+
+          if v ~= nil then
+            if (k == "tags" or k == "backpack") and type(v) ~= "table" then
+              return jsArrayToLua(v)
+            end
+            local isArrayMethod = (
+              k == "findAll" or k == "FindAll" or
+              k == "findByType" or k == "FindByType" or
+              k == "findByTag" or k == "FindByTag" or
+              k == "getAll" or k == "GetAll" or
+              k == "getChildren" or k == "GetChildren" or
+              k == "getDescendants" or k == "GetDescendants" or
+              k == "getPartsInPart" or k == "GetPartsInPart" or
+              k == "getPartBoundsInBox" or k == "GetPartBoundsInBox" or
+              k == "getPartBoundsInRadius" or k == "GetPartBoundsInRadius" or
+              k == "getTeams" or k == "GetTeams" or
+              k == "getPlayers" or k == "GetPlayers" or
+              k == "getTools" or k == "GetTools" or
+              k == "getBackpack" or k == "GetBackpack" or
+              k == "getComponents" or k == "GetComponents"
+            )
+            if isArrayMethod then
+              return function(...) return jsArrayToLua(v(...)) end
+            end
+            if (k == "decode" or k == "Decode") and toLua then
+              return function(...) return toLua(v(...)) end
+            end
+            return v
+          end
+
+          return nil
+        end
+
+        jsMeta.__add = function(a, b)
+          local ax = type(a) == "number" and a or (tonumber(a.x) or 0)
+          local ay = type(a) == "number" and a or (tonumber(a.y) or 0)
+          local az = type(a) == "number" and a or (tonumber(a.z) or 0)
+          local bx = type(b) == "number" and b or (tonumber(b.x) or 0)
+          local by = type(b) == "number" and b or (tonumber(b.y) or 0)
+          local bz = type(b) == "number" and b or (tonumber(b.z) or 0)
+          return _G.vec3(ax + bx, ay + by, az + bz)
+        end
+
+        jsMeta.__sub = function(a, b)
+          local ax = type(a) == "number" and a or (tonumber(a.x) or 0)
+          local ay = type(a) == "number" and a or (tonumber(a.y) or 0)
+          local az = type(a) == "number" and a or (tonumber(a.z) or 0)
+          local bx = type(b) == "number" and b or (tonumber(b.x) or 0)
+          local by = type(b) == "number" and b or (tonumber(b.y) or 0)
+          local bz = type(b) == "number" and b or (tonumber(b.z) or 0)
+          return _G.vec3(ax - bx, ay - by, az - bz)
+        end
+
+        jsMeta.__mul = function(a, b)
+          if type(a) == "number" then
+            return _G.vec3(a * (tonumber(b.x) or 0), a * (tonumber(b.y) or 0), a * (tonumber(b.z) or 0))
+          elseif type(b) == "number" then
+            return _G.vec3((tonumber(a.x) or 0) * b, (tonumber(a.y) or 0) * b, (tonumber(a.z) or 0) * b)
+          else
+            return _G.vec3((tonumber(a.x) or 0) * (tonumber(b.x) or 0), (tonumber(a.y) or 0) * (tonumber(b.y) or 0), (tonumber(a.z) or 0) * (tonumber(b.z) or 0))
+          end
+        end
+
+        jsMeta.__div = function(a, b)
+          if type(b) == "number" then
+            if b == 0 then return _G.vec3(0, 0, 0) end
+            return _G.vec3((tonumber(a.x) or 0) / b, (tonumber(a.y) or 0) / b, (tonumber(a.z) or 0) / b)
+          else
+            local bx = tonumber(b.x) or 1
+            local by = tonumber(b.y) or 1
+            local bz = tonumber(b.z) or 1
+            return _G.vec3(
+              (tonumber(a.x) or 0) / (bx ~= 0 and bx or 1),
+              (tonumber(a.y) or 0) / (by ~= 0 and by or 1),
+              (tonumber(a.z) or 0) / (bz ~= 0 and bz or 1)
+            )
+          end
+        end
+
+        jsMeta.__unm = function(a)
+          return _G.vec3(-(tonumber(a.x) or 0), -(tonumber(a.y) or 0), -(tonumber(a.z) or 0))
+        end
+
+        jsMeta.__eq = function(a, b)
+          if rawequal(a, b) then return true end
+          if type(a) ~= "userdata" or type(b) ~= "userdata" then return false end
+          local ok, res = pcall(function()
+            local aIsVec = a._isVec3
+            local bIsVec = b._isVec3
+            if aIsVec and bIsVec then
+              return tonumber(a.x) == tonumber(b.x) and tonumber(a.y) == tonumber(b.y) and tonumber(a.z) == tonumber(b.z)
+            end
+
+            local aIsCol = a._isColor
+            local bIsCol = b._isColor
+            if aIsCol and bIsCol then
+              return tonumber(a.r) == tonumber(b.r) and tonumber(a.g) == tonumber(b.g) and tonumber(a.b) == tonumber(b.b)
+            end
+
+            local aId = a._id
+            local bId = b._id
+            if aId ~= nil and bId ~= nil then
+              return tostring(aId) == tostring(bId)
+            end
+            return false
+          end)
+          return ok and res or false
+        end
+      end
+    `;
+
+    lauxlib.luaL_dostring(L, to_luastring(preludeScript));
+
+    // Execute user script
+    const result = lauxlib.luaL_dostring(L, to_luastring(codeToExecute));
+    const elapsedMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - startTimeMs;
+
+    if (!activeSession.scriptStatsMap) {
+      activeSession.scriptStatsMap = new Map();
+    }
+    const prevStat = activeSession.scriptStatsMap.get(scriptId) || {
+      id: scriptId,
+      name: scriptName,
+      parentName,
+      runs: 0,
+      errors: 0,
+      lastRunAt: Date.now(),
+      totalExecMs: 0
+    };
+
+    if (result !== lua.LUA_OK) {
+      const errorMsg = to_js(L, -1);
+      emitLog(`[Script Error] ${errorMsg}`, 'error');
+      lua.lua_pop(L, 1);
+      activeSession.scriptStatsMap.set(scriptId, {
+        ...prevStat,
+        runs: prevStat.runs + 1,
+        errors: prevStat.errors + 1,
+        lastRunAt: Date.now(),
+        lastError: String(errorMsg),
+        totalExecMs: prevStat.totalExecMs + Math.max(0.05, elapsedMs)
+      });
+    } else {
+      activeSession.scriptStatsMap.set(scriptId, {
+        ...prevStat,
+        runs: prevStat.runs + 1,
+        lastRunAt: Date.now(),
+        totalExecMs: prevStat.totalExecMs + Math.max(0.05, elapsedMs)
+      });
+      if (triggerEvent === 'touch' && !hadTouchListeners && apiInstance.entity) {
+        apiInstance.entity._fireEvent('touch', apiInstance.Player.local);
+      }
+    }
+  } catch (err: any) {
+    emitLog(`[System Error] ${err.message || String(err)}`, 'error');
+    console.error(err);
+  }
+}

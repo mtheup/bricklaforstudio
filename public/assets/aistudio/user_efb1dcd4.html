@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("user.html","User");
+const u=user(uid);const sel=`<select onchange="location.search='?ID='+this.value">${U.map(x=>`<option value="${x[0]}" ${x[0]==uid?'selected':''}>${x[1]} (${x[0]})</option>`).join('')}</select>`;
+const P=PUN.filter(p=>p[1]==uid);
+$("#app").innerHTML=`<br>User ${sel}'s <a href="#">home page</a><br><br><div class="tabs"><a class="on" data-t="0">Details</a><a data-t="1">Actions</a></div><br><br>
+<div id="t0">${tbl(["Field","Value"],[["Name",u[1]],["ID",u[0]],["Email",u[2]],["RoleSet",u[3]],["Created",u[5]],["Last activity",u[6]],["Membership",u[8]],["Status",u[9]]])}</div>
+<div id="t1" class="hide"><button onclick="alert('Demo: posts removidos.')">Purge Forum Posts</button><br><br>Account State override:<br>
+${PT.map((p,i)=>`<label><input type="radio" name="p" value="${i}"> ${p}</label><br>`).join("")}
+<p>Moderation Note: <input></p><p>Message to User: <input></p><button onclick="alert('Demo: estado alterado.')">Submit</button><br><br>
+${tbl(["ID","Punishment Type","Moderator","Action Date","Expires"],P.map(p=>[p[0],p[2],ulink(p[4]),p[5],p[6]]),"There are no punishments against this user.")}</div>`;
+document.querySelectorAll(".tabs a").forEach(a=>a.onclick=()=>{document.querySelectorAll(".tabs a").forEach(x=>x.classList.toggle("on",x==a));t0.classList.toggle("hide",a.dataset.t!="0");t1.classList.toggle("hide",a.dataset.t!="1")});</script></body></html>

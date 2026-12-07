@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assets</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("assets.html","Assets");
+
+$("#app").innerHTML=`<h2>Assets</h2><div class="tools">Status: <select id="f" onchange="d()"><option>All<option>Pending<option>Approved<option>Declined</select></div><div id="r"></div>`;
+function d(){const f=$("#f").value;$("#r").innerHTML=tbl(["ID","Name","Type","Creator","Updated","Status","Action"],AS.filter(a=>f=="All"||a[5]==f).map(a=>[a[0],a[1],a[2],ulink(a[3]),a[4],`<span class="pill ${a[5]}">${a[5]}</span>`,`<button>Approve</button> <button>Decline</button>`]))}d();</script></body></html>

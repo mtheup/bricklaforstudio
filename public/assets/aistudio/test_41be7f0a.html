@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Page</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("test.html","Test Page");
+
+const u=U[1];$("#app").innerHTML=`<h1>WebForms Test Page</h1><div class="AdminPanel" style="background:#fff"><h3>Platform IUser Test</h3>Primary RoleSet: <b>${u[3]}</b>
+${tbl(["Id","Name","Created","Email"],[[u[0],u[1],u[5],u[2]]])}<h3>Platform IRoleSet Test</h3>${tbl(["Id","Name"],[[1,"User"],[2,"Moderator"],[3,"Admin"]])}
+<h3>Platform IEmailAddress Test</h3>${tbl(["Address","Verified"],[[u[2],"True"]])}<h3>AssetType Test</h3>${tbl(["Id","Name"],[[1,"Image"],[2,"TShirt"],[3,"Audio"],[4,"Mesh"],[8,"Hat"],[11,"Shirt"],[12,"Pants"],[13,"Decal"],[9,"Place"]])}</div>`;</script></body></html>

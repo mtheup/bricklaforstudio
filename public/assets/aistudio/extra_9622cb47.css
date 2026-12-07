@@ -1,0 +1,41 @@
+/* Layout estático (substitui Panel/TreeView/GridView do ASP.NET) */
+html,body{height:100%}
+body{margin:0;display:flex;height:100vh;overflow:hidden}
+#sidebar{flex:0 0 17em;background:#eaeaea;border-right:1px solid #333;overflow-y:auto;box-sizing:border-box}
+#sidebar .logo{text-align:center;padding:1em}
+#sidebar .tree{margin:0 1em 1em;border:1px dashed #333;padding:6px 4px;list-style:none}
+#sidebar .tree li{padding:2px 0 2px 22px;background:url(bullet_white.png) no-repeat 0 1px;line-height:16px}
+#sidebar .tree li.parent{background-image:url(bullet_black.png);font-weight:bold;margin-top:4px}
+#sidebar .tree li.sub{margin-left:14px}
+#sidebar .tree a.cur{background:#ffc;font-weight:bold}
+#main{flex:1;overflow:auto;padding:0 .5em}
+.grid{border-collapse:collapse;color:#333}
+.grid th{background:#507CD1;color:#fff;font-weight:bold;text-align:left}
+.grid tr:nth-child(odd) td{background:#EFF3FB}
+.grid tr:nth-child(even) td{background:#fff}
+.grid td{padding:4px}
+.grid .empty{background:#fff!important;font-style:italic}
+fieldset{border:1px solid #888;margin-top:.5em;padding:1em}
+.ua_component_col1 td{padding:2px 6px}
+.tabs{display:inline-flex;background:#FFFBD6;border:1px solid #ccc}
+.tabs a{padding:5px 14px;color:#900!important;font-family:Verdana;cursor:pointer;text-decoration:none!important}
+.tabs a:hover{background:firebrick;color:#fff!important}
+.tabs a.on{background:#FFCC66}
+.RBXPanel{border:3px solid #D25532;margin:8px 2px}
+.PanelBody{background:#fff}
+.note{background:#fff8d6;border:1px solid #d9c36b;padding:6px 10px;margin:8px 0;font-size:11px}
+.badge{background:#c60;color:#fff;padding:1px 6px;border-radius:3px;font-size:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;max-width:960px}
+.card{background:ivory;border:1px solid #333;padding:1em}
+.card h3{margin:0 0 6px;font-size:14px}
+.card p{padding:2px 0}
+.hide{display:none}
+button,input[type=submit]{cursor:pointer}
+body.simple{display:block;overflow:auto;background:#f0f0f0;color:#000}
+body.simple #top{background:#eaeaea;border-bottom:1px solid #333;padding:8px 14px;display:flex;gap:14px;align-items:center}
+body.simple #top a{text-decoration:underline}
+#sidebar .dash{margin:0 1em 1em;background:#fff;border:1px solid #999;padding:6px;font-size:11px}
+#sidebar .dash td{padding:1px 4px}#sidebar .dash td:last-child{text-align:right;font-weight:bold}
+.pill{padding:1px 6px;border-radius:8px;color:#fff;font-size:10px;background:#777}
+.pill.Banned,.pill.Declined,.pill.Failed,.pill.High{background:#c33}.pill.Warned,.pill.Pending,.pill.Medium{background:#d98a00}.pill.OK,.pill.Approved,.pill.Paid,.pill.Reviewed{background:#2a8a3e}.pill.Under{background:#c60}
+.tools{margin:8px 0}.tools input,.tools select{margin-right:6px}

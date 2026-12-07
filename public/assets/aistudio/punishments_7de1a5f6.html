@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punishments</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("punishments.html","Punishments");
+
+$("#app").innerHTML=`<h2>Punishments</h2>`+tbl(["ID","User","Type","Moderator","Date","Expires","Reason"],PUN.map(p=>[p[0],ulink(p[1]),p[2],ulink(p[4]),p[5],p[6],p[7]]));</script></body></html>

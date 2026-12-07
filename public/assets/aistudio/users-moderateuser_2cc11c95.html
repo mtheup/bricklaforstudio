@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moderate User</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("users-moderateuser.html","Moderate User");
+
+const pend=REP.filter(r=>r[5]=="Pending");let k=Math.max(0,pend.findIndex(r=>r[1]==(+qs.get("ID")||0)));
+const T={Spam:["Please do not spam.","Spam"],Swear:["Please do not use inappropriate language.","Profanity"],"Personal Info":["Do not share personal information.","Personal info"],"Spam Alt":["Spam via alternate account.","Spam alt"],Dating:["Dating is not allowed.","Dating"],"Inappropriate Talk":["Inappropriate conversation.","Inappropriate talk"],Link:["Do not post external links.","Link"],Harassment:["Harassment is not allowed.","Harassment"],Scam:["Scamming is not allowed.","Scam"],"Bad Image":["Inappropriate image.","Bad image"]};
+function fill(a){n1.value=T[a][0];n2.value=T[a][1]}
+function draw(){const r=pend[k];if(!r){$("#app").innerHTML="<h3>Fila vazia — nenhuma denúncia pendente.</h3>";return}
+const u=user(r[1]);const P=PUN.filter(p=>p[1]==u[0]),C=CHEAT.filter(c=>c[0]==u[0]);
+$("#app").innerHTML=`<div class="RBXPanel" style="border-style:none"><div class="PanelHeader"><span class="caption">Current abuses to review for ${u[1]} (${k+1}/${pend.length})</span></div>
+<div class="PanelBody"><br><div class="RBXPanel"><div class="PanelHeader" style="background:#000;color:#fff"><span class="caption">${r[2]} (${r[3]})</span></div><div class="PanelBody"><div class="text">${r[4]}</div></div></div></div></div><br>
+<table><tr><td><table><tr><td style="vertical-align:top;min-width:140px"><b>Action:</b><br>${PT.map(p=>`<label><input type="radio" name="a"> ${p}</label><br>`).join("")}</td>
+<td style="vertical-align:top;min-width:155px"><b>Auto-fill fields:</b><br><br>${Object.keys(T).map(a=>`<button style="margin:1px 0" onclick="fill('${a}')">${a}</button><br>`).join("")}</td></tr></table></td>
+<td style="vertical-align:top;width:555px"><b>Note to ${u[1]}:</b><textarea id="n1" class="text_area" style="width:100%;height:4em"></textarea><b>Internal Note:</b><textarea id="n2" class="text_area" style="width:100%;height:4em"></textarea>
+<p><input type="checkbox"> <b>Escalate Report:</b> For abuse reports which contain threats, suicide alerts, and/or child endangerments or a paying customer has a bad name.</p>
+<p><input type="checkbox"> <b>Scrub User Name:</b> This will set the user's name to [Content Deleted]. Making it impossible for them to log in. It will also delete this account.</p></td></tr>
+<tr><td></td><td style="text-align:center"><button style="width:17em;height:4em" onclick="next('enviado')">Submit</button> <button style="width:8em;height:4em" onclick="next('pulado')">Skip</button></td></tr></table>
+<table class="ModerationInfo"><tr><td><div class="ModerationCard">${tbl(["Moderation Card",""],[["User",ulink(u[0])],["Created",u[5]],["Membership",u[8]],["Email",u[2]],["Punishments",P.length],["Status",u[9]]])}</div><br>
+<div class="ModerationCard">${tbl(["Cheat","Game","Date","Severity"],C.map(c=>[c[1],c[2],c[3],`<span class="pill ${c[4]}">${c[4]}</span>`]),"Nenhuma detecção.")}</div></td>
+<td><div class="RBXPanel PunishmentInfoPanel"><div class="PanelHeader"><span class="caption">Punishments</span></div><div class="PanelBody" style="background:#ccc;padding:6px">${tbl(["Type","Date","Reason"],P.map(p=>[p[2],p[5],p[7]]),"Sem punições anteriores.")}</div></div></td></tr></table>`}
+function next(m){alert("Demo: "+m+".");pend.splice(k,1);if(k>=pend.length)k=0;draw()}
+draw();</script></body></html>

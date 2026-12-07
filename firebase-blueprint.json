@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with economy and social features",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "sequentialId": { "type": "number" },
+        "displayName": { "type": "string" },
+        "displayNameLower": { "type": "string" },
+        "bio": { "type": "string" },
+        "isAdmin": { "type": "boolean" },
+        "parts": { "type": "number" },
+        "avatar": { "type": "object" },
+        "friends": { "type": "array", "items": { "type": "string" } },
+        "friendRequests": { "type": "array", "items": { "type": "string" } },
+        "favorites": { "type": "array", "items": { "type": "string" } },
+        "inventory": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array" },
+        "referralCompleted": { "type": "boolean" },
+        "lastPurchaseAssetId": { "type": "string" },
+        "lastSaleAssetId": { "type": "string" },
+        "lastCreatedAssetId": { "type": "string" },
+        "status": { "type": "string", "enum": ["website", "ingame", "offline"] },
+        "lastActive": { "type": "number", "description": "Timestamp of user heartbeat" },
+        "activeSession": { "type": "object", "description": "Active game session details for single-session enforcement" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly private user PII (birthday, gender, email) accessible ONLY to the account owner (never admins or other users)",
+      "type": "object",
+      "properties": {
+        "birthday": { "type": "string" },
+        "gender": { "type": "string" },
+        "email": { "type": "string" }
+      }
+    },
+    "EncryptedUsernameAuth": {
+      "title": "EncryptedUsernameAuth",
+      "description": "PBKDF2 + AES-256-GCM encrypted email payload keyed by user password (never stores plaintext email)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "cipher": { "type": "string" },
+        "iv": { "type": "string" },
+        "salt": { "type": "string" }
+      },
+      "required": ["uid", "cipher", "iv", "salt"]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "Game definition with map data and baseplate",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "creator": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "mapData": { "type": "array" },
+        "baseplate": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Asset": {
+      "title": "Asset",
+      "description": "Catalog item (hat, face, shirt)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "creator": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "price": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "UploadedAsset": {
+      "title": "UploadedAsset",
+      "description": "Uploaded media assets (sounds, musics, textures, 3d models) loaded by sequential ID",
+      "type": "object",
+      "properties": {
+        "sequentialId": { "type": "number" },
+        "name": { "type": "string" },
+        "url": { "type": "string" },
+        "fileType": { "type": "string", "enum": ["image", "audio", "model", "other"] },
+        "mimeType": { "type": "string" },
+        "fileSize": { "type": "number" },
+        "fileName": { "type": "string" },
+        "creator": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sequentialId", "name", "url", "creatorId"]
+    },
+    "ForumThread": {
+      "title": "ForumThread",
+      "description": "Forum discussion topic",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "author": { "type": "string" },
+        "authorId": { "type": "string" },
+        "isPinned": { "type": "boolean" },
+        "views": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "replyCount": { "type": "number" }
+      }
+    },
+    "ForumReply": {
+      "title": "ForumReply",
+      "description": "Forum reply",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "author": { "type": "string" },
+        "authorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "GameServer": {
+      "title": "GameServer",
+      "description": "Multiplayer game server room",
+      "type": "object",
+      "properties": {
+        "gameId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hostDisplayName": { "type": "string" },
+        "hostUid": { "type": "string" },
+        "peerId": { "type": "string" },
+        "players": { "type": "array", "items": { "type": "string" } },
+        "currentPlayers": { "type": "number" },
+        "maxPlayers": { "type": "number" },
+        "lastHeartbeat": { "type": "number" },
+        "hostEpoch": { "type": "number" },
+        "createdAt": { "type": "number" }
+      }
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User abuse and moderation report",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "targetType": { "type": "string" },
+        "reportedId": { "type": "string" },
+        "reportedUid": { "type": "string" },
+        "reportedName": { "type": "string" },
+        "gameId": { "type": "string" },
+        "gameTitle": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "reporterUid": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "System configuration such as featuredGameId",
+      "type": "object",
+      "properties": {
+        "featuredGameId": { "type": "number" },
+        "gameId": { "type": "number" },
+        "sequentialId": { "type": "number" }
+      }
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global settings including maintenance mode, registration toggle, and site announcement banners",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "registrationEnabled": { "type": "boolean" },
+        "siteBanners": {
+          "type": "array"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Public user profiles"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": "UserPrivateInfo",
+      "description": "Private user PII restricted strictly to the account owner only (not even admins)"
+    },
+    "/auth_usernames/{lookupKey}": {
+      "schema": "EncryptedUsernameAuth",
+      "description": "Single-document get-only lookup containing AES-256-GCM encrypted email (decrypted client-side using the user's password during Username login)"
+    },
+    "/games/{gameId}": {
+      "schema": "Game",
+      "description": "Available games"
+    },
+    "/game_servers/{serverId}": {
+      "schema": "GameServer",
+      "description": "Active game server instances"
+    },
+    "/assets/{assetId}": {
+      "schema": "Asset",
+      "description": "Catalog assets"
+    },
+    "/uploaded_assets/{assetId}": {
+      "schema": "UploadedAsset",
+      "description": "Uploaded media assets with sequential numeric IDs"
+    },
+    "/threads/{threadId}": {
+      "schema": "ForumThread",
+      "description": "Forum threads"
+    },
+    "/threads/{threadId}/replies/{replyId}": {
+      "schema": "ForumReply",
+      "description": "Forum replies"
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Abuse reports"
+    },
+    "/system/{docId}": {
+      "schema": "SystemConfig",
+      "description": "System configuration documents"
+    },
+    "/settings/{settingsId}": {
+      "schema": "Settings",
+      "description": "Global settings and site announcement banners"
+    }
+  }
+}

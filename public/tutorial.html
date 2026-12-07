@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajuda Brickla! - Documentação e Tutorial Completo da API Lua</title>
+<style>
+    :root {
+        --bg: #0f1115;
+        --panel: #171a21;
+        --panel-2: #1d212a;
+        --border: #2b303b;
+        --text: #e7e9ee;
+        --muted: #a7adba;
+        --accent: #6ea8fe;
+        --code: #0b0d11;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.7;
+    }
+
+    .layout {
+        display: flex;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .sidebar {
+        width: 280px;
+        height: 100vh;
+        overflow-y: auto;
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        padding: 30px 20px;
+        border-right: 1px solid var(--border);
+    }
+
+    .sidebar h2 {
+        margin: 0 0 16px;
+        font-size: 18px;
+    }
+
+    .sidebar .nav-group {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+        margin: 18px 0 6px 10px;
+        font-weight: bold;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 6px 10px;
+        color: var(--muted);
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 13.5px;
+        transition: background 0.15s, color 0.15s;
+    }
+
+    .sidebar a:hover {
+        color: var(--text);
+        background: var(--panel);
+    }
+
+    main {
+        width: 100%;
+        max-width: 920px;
+        padding: 55px 50px 100px;
+    }
+
+    h1 {
+        font-size: 38px;
+        line-height: 1.2;
+        margin: 0 0 12px;
+    }
+
+    h2 {
+        font-size: 26px;
+        margin-top: 55px;
+        margin-bottom: 14px;
+        line-height: 1.3;
+        scroll-margin-top: 25px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+        font-size: 20px;
+        margin-top: 32px;
+        margin-bottom: 10px;
+        color: #f3f4f6;
+    }
+
+    p {
+        color: var(--muted);
+        margin: 12px 0;
+    }
+
+    ul {
+        color: var(--muted);
+        padding-left: 22px;
+        margin: 12px 0;
+    }
+
+    li {
+        margin: 6px 0;
+    }
+
+    .intro {
+        font-size: 17px;
+        margin-bottom: 35px;
+    }
+
+    .code-wrap {
+        position: relative;
+        margin: 20px 0 26px;
+    }
+
+    pre {
+        margin: 0;
+        padding: 20px;
+        padding-top: 48px;
+        overflow-x: auto;
+        background: var(--code);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        color: #e9edf5;
+        font-family: Consolas, Monaco, "Courier New", monospace;
+        font-size: 14px;
+        line-height: 1.6;
+        white-space: pre;
+    }
+
+    code {
+        font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+
+    p code, li code {
+        background: var(--panel-2);
+        color: #9ec5fe;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+
+    .copy-btn {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        border: 1px solid var(--border);
+        background: var(--panel-2);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 6px 11px;
+        cursor: pointer;
+        font-size: 12px;
+    }
+
+    .copy-btn:hover {
+        background: #252a35;
+    }
+
+    .note {
+        padding: 14px 16px;
+        margin: 20px 0;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: 8px;
+        color: var(--muted);
+    }
+
+    .api-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0 28px;
+        font-size: 14px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .api-table th, .api-table td {
+        text-align: left;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .api-table th {
+        background: var(--panel-2);
+        color: var(--text);
+        font-weight: bold;
+    }
+
+    .api-table td {
+        color: var(--muted);
+    }
+
+    .api-table td code {
+        background: var(--code);
+        color: #6ea8fe;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+
+    footer {
+        margin-top: 70px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+        .layout {
+            display: block;
+        }
+
+        .sidebar {
+            position: static;
+            width: auto;
+            height: auto;
+            border-right: 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        main {
+            padding: 35px 20px 70px;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>API Lua - Brickla</h2>
+
+        <div class="nav-group">Introdução</div>
+        <a href="#basico">Começando pelo básico</a>
+        <a href="#estrutura-scripts">Onde colocar os Scripts</a>
+        <a href="#ponto-ou-doispontos">Ponto (.) vs Dois-Pontos (:)</a>
+        <a href="#asset-ids">IDs de Assets (1/ e 2/)</a>
+
+        <div class="nav-group">Jogador & Multiplayer</div>
+        <a href="#jogador">O Jogador Local (Player.local)</a>
+        <a href="#eventos-jogador">Eventos do Personagem (died, seated...)</a>
+        <a href="#forcefield">Campo de Força (ForceField)</a>
+        <a href="#players">Jogadores e Multiplayer (Players)</a>
+        <a href="#estatisticas">Estatísticas (Leaderstats)</a>
+        <a href="#teams">Times e Equipes (Teams)</a>
+        <a href="#teleporte">Teleportando o jogador</a>
+        <a href="#outro-mapa">Viajar para outro mapa (travelTo)</a>
+
+        <div class="nav-group">Entidades & Mundo</div>
+        <a href="#entidades">Entidades (entity)</a>
+        <a href="#propriedades-bloco">Física, Velocidade e Impulso</a>
+        <a href="#luz-bloco">Luzes em Blocos (PointLight)</a>
+        <a href="#hierarquia">Hierarquia e Filhos (getChildren / find)</a>
+        <a href="#spawn">Criando entidades (World.spawn)</a>
+        <a href="#formas">Todas as Formas e Objetos</a>
+        <a href="#destroy">Destruindo e Clonando</a>
+        <a href="#tags">Sistema de Tags</a>
+        <a href="#buscar">Procurando entidades (World.find)</a>
+        <a href="#controle-mundo">Controle do Mundo (World)</a>
+        <a href="#raycast">Raycast (Raio detector 3D)</a>
+
+        <div class="nav-group">Mecânicas & Eventos</div>
+        <a href="#eventos">Eventos de Entidade e Mundo</a>
+        <a href="#matar">Bloco que mata / dá dano</a>
+        <a href="#cura">Bloco de cura</a>
+        <a href="#click">Bloco com clique</a>
+        <a href="#cor">Cores (color) e Mudança de Cor</a>
+        <a href="#zonas">Zonas invisíveis (Trigger Zones)</a>
+        <a href="#explosao">Explosões dinâmicas</a>
+
+        <div class="nav-group">Ambiente & Efeitos</div>
+        <a href="#camera">Câmera (Camera)</a>
+        <a href="#iluminacao">Iluminação e Céu (Lighting / Sky)</a>
+        <a href="#sons">Sons e Música (Sound)</a>
+        <a href="#tween">Animações suaves (Tween)</a>
+        <a href="#debris">Limpeza automática (Debris)</a>
+
+        <div class="nav-group">Controles & Interface</div>
+        <a href="#input">Teclado, Mouse e Cursor (Input)</a>
+        <a href="#gui">GUI (Interface Gráfica - Gui)</a>
+        <a href="#guiscript">GuiScript com HTML (@HTML)</a>
+        <a href="#notificacoes">Notificações, Avisos e Prompts</a>
+
+        <div class="nav-group">Utilitários & Rede</div>
+        <a href="#vec3">Vec3 e Operações 3D</a>
+        <a href="#temporizadores">Temporizadores (wait, delay...)</a>
+        <a href="#network">Network (Rede P2P)</a>
+        <a href="#json">JSON (Encode e Decode)</a>
+        <a href="#matematica">Funções Matemáticas (math)</a>
+        <a href="#debug">Debug e Console (F9)</a>
+        <a href="#update">Loop de Jogo (Update)</a>
+        <a href="#projeto">Exemplos de Projetos Prontos</a>
+        <a href="#ideia">A ideia principal</a>
+    </aside>
+
+    <main>
+        <h1>Tutorial e Documentação da API Lua do Brickla</h1>
+        <p class="intro">
+            Este guia completo ensina desde os primeiros passos em Lua até todos os recursos avançados da engine nativa do Brickla.
+            Aprenda fazendo, com exemplos práticos que você pode copiar e colar diretamente no Studio.
+        </p>
+
+        <h2 id="basico">Começando pelo básico</h2>
+        <p>Antes de controlar o mundo 3D, vale revisar os conceitos básicos da linguagem Lua.</p>
+
+        <p>Para criar uma variável:</p>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local vida = 100
+local nome = "Explorador"</code></pre>
+        </div>
+
+        <p>Podemos fazer contas matemáticas normalmente:</p>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local dano = 15
+local vida = 100
+
+vida = vida - dano -- Agora vida vale 85</code></pre>
+        </div>
+
+        <p>Usando condições (<code>if / elseif / else</code>):</p>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local vida = 50
+
+if vida &lt;= 0 then
+    print("O jogador morreu")
+elseif vida &lt; 30 then
+    warn("Vida crítica!")
+else
+    print("O jogador está vivo com", vida, "de vida")
+end</code></pre>
+        </div>
+
+        <p>Criando funções reutilizáveis:</p>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>function saudar(nomeJogador)
+    print("Olá, " .. nomeJogador .. "! Bem-vindo ao jogo!")
+end
+
+saudar(Player.local.name)</code></pre>
+        </div>
+
+        <h2 id="estrutura-scripts">Onde colocar os Scripts no Studio</h2>
+        <p>No Brickla Studio, a árvore do Explorer organiza onde cada script roda:</p>
+        <ul>
+            <li><strong>Dentro de um Bloco (no World):</strong> a variável global <code>entity</code> aponta automaticamente para o bloco pai daquele script. Ideal para armadilhas, portas, moedas, botões e NPCs.</li>
+            <li><strong>Em <code>InitialScripts</code> ou no Mundo:</strong> scripts gerais do mapa, regras da partida, iluminação e sistemas globais.</li>
+            <li><strong>Em <code>GuiScripts</code>:</strong> scripts de interface (<code>Gui</code>) que podem conter blocos <code>@HTML.func</code> para desenhar painéis, lojas, HUDs e placares na tela.</li>
+            <li><strong>Em <code>InitialItems</code>:</strong> ferramentas (<code>Tool</code>) que vão para a mochila do jogador quando ele entra no jogo.</li>
+        </ul>
+
+        <h2 id="ponto-ou-doispontos">Ponto (.) vs Dois-Pontos (:) e Maiúsculas</h2>
+        <div class="note">
+            <strong>Convenção Brickla:</strong> Na API do Brickla, métodos suportam chamadas tanto com ponto (<code>.</code>) quanto com dois-pontos (<code>:</code>).
+        </div>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Ambas as formas funcionam no Brickla:
+entity.setPosition(0, 10, 0)
+entity:setPosition(0, 10, 0)
+
+World.find("Porta")
+World:find("Porta")</code></pre>
+        </div>
+
+        <h2 id="asset-ids">Esquema de IDs de Assets (1/ Biblioteca e 2/ Catálogo)</h2>
+        <p>No Brickla, áudios, imagens de GUI, textura de céu (Skybox), decalques e cosméticos do avatar utilizam referências de asset identificadas por prefixo:</p>
+        <table class="api-table">
+            <thead>
+                <tr>
+                    <th>Formato do ID</th>
+                    <th>Significado</th>
+                    <th>Exemplo de Uso</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>1/&lt;assetId&gt;</code></td>
+                    <td><strong>Biblioteca</strong> (assets enviados pelo usuário / jogo)</td>
+                    <td><code>Sound.play("1/1001", 0.8)</code></td>
+                </tr>
+                <tr>
+                    <td><code>2/&lt;assetId&gt;</code></td>
+                    <td><strong>Catálogo</strong> (itens oficiais do catálogo Brickla)</td>
+                    <td><code>Player.local:applyCosmetic("2/3001")</code></td>
+                </tr>
+                <tr>
+                    <td><code>https://...</code></td>
+                    <td>Escape de URL externa para mídias online</td>
+                    <td><code>Sound.play("https://site.com/som.mp3")</code></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="note">
+            <strong>Atenção aos IDs numéricos:</strong> IDs em scripts não aceitam letras (exemplo: <code>"1/1001"</code> ou <code>"2/50"</code> são válidos). Caso o asset não exista ou seja inválido, um aviso de erro (warning) será impresso no console.
+        </div>
+
+        <h2 id="jogador">O Jogador Local (Player.local)</h2>
+        <p>Acesse e modifique o jogador atual a qualquer momento através de <code>Player.local</code>:</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local player = Player.local
+
+print("Nome:", player.name)
+print("Vida:", player.health, "/", player.maxHealth)
+print("Está vivo?", player.alive)
+print("Velocidade:", player.speed)
+print("Força do pulo:", player.jumpPower)
+print("Escala:", player.scale)
+print("Posição 3D:", player.position)</code></pre>
+        </div>
+
+        <h3>Vida, Dano, Vida Máxima e Cura</h3>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Alterar a vida máxima (padrão é 100):
+Player.local.maxHealth = 200
+
+-- Definir a vida atual:
+Player.local.health = 150
+-- Ou usando método:
+Player.local.setHealth(150)
+
+-- Causar dano ao jogador:
+Player.local.takeDamage(25)
+
+-- Recuperar vida:
+Player.local.heal(40)
+
+-- Matar o jogador instantaneamente:
+Player.local.kill()</code></pre>
+        </div>
+
+        <h3>Velocidade, Pulo e Escala (Tamanho do Avatar)</h3>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Velocidade de caminhada (padrão: 16):
+Player.local.speed = 32
+Player.local.setSpeed(32)
+
+-- Força do pulo (padrão: 50):
+Player.local.jumpPower = 85
+Player.local.setJumpPower(85)
+
+-- Mudar o tamanho do personagem (padrão: 1.0, de 0.1 a 5.0):
+Player.local.scale = 2.5
+Player.local.setScale(2.5)</code></pre>
+        </div>
+
+        <h3 id="eventos-jogador">Eventos do Personagem (died, seated, healthChanged, jumped)</h3>
+        <p>No Brickla, escute os eventos diretamente no objeto do jogador com <code>Player.local:on(...)</code>:</p>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Evento disparado quando o jogador morre:
+Player.local:on("died", function()
+    print("O jogador morreu!")
+    Gui.announce("VOCÊ MORREU!", 3)
+end)
+
+-- Evento de alteração de vida:
+Player.local:on("healthChanged", function(novaVida)
+    print("Vida atualizada:", novaVida)
+end)
+
+-- Evento quando o jogador senta ou levanta (seat):
+Player.local:on("seated", function(seatEntity)
+    if seatEntity then
+        print("Jogador sentou na cadeira:", seatEntity.name)
+    else
+        print("Jogador levantou da cadeira")
+    end
+end)
+
+-- Evento de pulo:
+Player.local:on("jumped", function()
+    print("Jogador pulou!")
+end)</code></pre>
+        </div>
+
+        <h3 id="forcefield">Campo de Força (ForceField)</h3>
+        <p>Proteja o jogador contra danos usando campos de força temporários (ex: ao renascer ou entrar numa zona de invulnerabilidade):</p>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Concede 5 segundos de invulnerabilidade (danos de takeDamage serão ignorados):
+Player.local:addForceField(5)
+
+-- Remover o campo de força imediatamente:
+-- Player.local:removeForceField()</code></pre>
+        </div>
+
+        <h3>Sentar, Renascer e Checkpoints</h3>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Faz o personagem sentar:
+Player.local.sit()
+
+-- Pressionar Pulo (Espaço) faz o jogador levantar da cadeira automaticamente!
+
+-- Força o jogador a renascer no último checkpoint ou Spawn:
+Player.local.respawn()
+
+-- Define uma entidade ou posição vec3 como novo ponto de Checkpoint:
+Player.local.setCheckpoint(entity)</code></pre>
+        </div>
+
+        <h2 id="players">Jogadores e Multiplayer (Player / Players)</h2>
+        <p>Gerencie todos os jogadores conectados na partida multiplayer (locais e remotos):</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Obter a lista de todos os jogadores na sala:
+local lista = Players.getPlayers()
+for i, p in ipairs(lista) do
+    print("Jogador na sala:", p.name, "Vida:", p.health, "Posição:", p.position)
+end
+
+-- Procurar um jogador específico pelo nome:
+local alvo = Players.find("Maria")
+if alvo then
+    alvo.heal(20)
+    alvo.addStat("Moedas", 10)
+end</code></pre>
+        </div>
+
+        <h3>Eventos de entrada e saída de jogadores</h3>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>Players.onPlayerAdded(function(novoJogador)
+    Gui.notify(novoJogador.name .. " entrou no servidor!", 4)
+end)
+
+Players.onPlayerRemoving(function(jogadorQueSaiu)
+    Gui.notify(jogadorQueSaiu.name .. " saiu da partida.", 4)
+end)</code></pre>
+        </div>
+
+        <h2 id="estatisticas">Estatísticas do jogador (Leaderstats)</h2>
+        <p>Estatísticas criadas com <code>setStat</code> ou <code>addStat</code> aparecem automaticamente na tabela de classificação (Leaderboard) no canto superior direito e são sincronizadas em rede:</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Definir o valor de uma estatística:
+Player.local.setStat("Moedas", 100)
+Player.local.setStat("Nivel", 1)
+
+-- Obter o valor atual:
+local grana = Player.local.getStat("Moedas")
+print("Minhas moedas:", grana)
+
+-- Somar valor ao total:
+Player.local.addStat("Moedas", 25) -- Agora tem 125</code></pre>
+        </div>
+
+        <h2 id="teams">Times e Equipes (Teams)</h2>
+        <p>Crie equipes com cores e placares de pontuação próprios:</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Criar times: Teams.create(nome, corHex)
+local timeVermelho = Teams.create("Vermelho", "#ef4444")
+local timeAzul = Teams.create("Azul", "#3b82f6")
+
+-- Atribuir o jogador a uma equipe:
+timeVermelho.addPlayer(Player.local)
+
+-- Verificar o time atual:
+if Player.local.team then
+    print("Time atual:", Player.local.team.name)
+end
+
+-- Deixar o jogador sem time (Neutro):
+Player.local.neutral = true
+
+-- Gerenciar pontuação da equipe:
+timeVermelho.score = 10
+timeVermelho.addScore(5)
+print("Pontos do time vermelho:", timeVermelho.getScore())</code></pre>
+        </div>
+
+        <h2 id="teleporte">Teleportando o jogador</h2>
+        <p>Mova o jogador instantaneamente com coordenadas X, Y, Z ou um objeto <code>vec3</code>:</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Usando coordenadas X, Y, Z:
+Player.local.teleport(0, 15, 0)
+
+-- Usando vec3:
+Player.local.teleport(vec3(0, 15, 0))
+
+-- Atribuindo diretamente à posição:
+Player.local.position = vec3(0, 15, 0)</code></pre>
+        </div>
+
+        <h2 id="outro-mapa">Viajar para outro mapa (travelTo)</h2>
+        <p>Envie o jogador para outro jogo/mapa publicado usando <code>player.travelTo(idDoMapa)</code> ou <code>World.travelTo(idDoMapa)</code>:</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.on("touch", function(player)
+    Gui.announce("Viajando para outro mapa...", 3)
+    player.travelTo(2)
+end)</code></pre>
+        </div>
+
+        <h2 id="entidades">Criando e modificando entidades (entity)</h2>
+        <p>Quando um script está dentro de um bloco, a variável <code>entity</code> aponta para o próprio bloco:</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Nome, Forma e Material:
+entity.name = "BlocoMagico"
+entity.shape = "cube"       -- cube, sphere, cylinder, ramp, cone, etc.
+entity.material = "neon"    -- plastic, wood, slate, concrete, metal, neon, glass, grass, ice, sand, fabric, brick
+
+-- Posição 3D:
+entity.position = vec3(0, 5, 0)
+
+-- Tamanho / Escala:
+entity.size = vec3(4, 1, 4)
+
+-- Rotação em graus:
+entity.rotation = vec3(0, 45, 0)
+
+-- Cor (Hexadecimal, objeto color() ou RGB 0..1):
+entity.color = "#ff0055"
+
+-- Transparência (0 = opaco, 1 = invisível):
+entity.transparency = 0.4
+
+-- Visibilidade:
+entity.visible = false</code></pre>
+        </div>
+
+        <h2 id="propriedades-bloco">Física, Velocidade e Impulso</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Colisão:
+entity.solid = false
+
+-- Ancorado no ar (pinned / anchored):
+entity.pinned = false -- se false, o bloco cai com a gravidade!
+
+-- Velocidade linear (desancora automaticamente o bloco):
+entity.velocity = vec3(0, 20, -10)
+
+-- Aplicar impulso físico instantâneo:
+entity.applyImpulse(vec3(0, 15, 0))</code></pre>
+        </div>
+
+        <h2 id="luz-bloco">Luzes em Blocos (PointLight)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.setLight({
+    enabled = true,
+    brightness = 3.5,
+    range = 30,
+    color = "#ffaa00"
+})</code></pre>
+        </div>
+
+        <h2 id="hierarquia">Hierarquia e Filhos (getChildren / find)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Obter todos os filhos diretos desta entidade:
+local filhos = entity.getChildren()
+for i, filho in ipairs(filhos) do
+    filho.color = "#00ff88"
+end
+
+-- Buscar um filho específico pelo nome:
+local macaneta = entity.find("Macaneta")
+if macaneta then
+    macaneta.material = "metal"
+end</code></pre>
+        </div>
+
+        <h2 id="spawn">Criando entidades (World.spawn)</h2>
+        <p>Use <code>World.spawn(tipo, propriedades)</code> para criar blocos, criaturas ou efeitos dinamicamente:</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local esfera = World.spawn("sphere", {
+    name = "BolaDeEnergia",
+    position = vec3(0, 12, 5),
+    size = vec3(3, 3, 3),
+    color = "#00aaff",
+    material = "neon",
+    pinned = false,
+    solid = true,
+    light = true,
+    lightBrightness = 2,
+    lightRange = 15,
+    tags = {"energia"}
+})</code></pre>
+        </div>
+
+        <h2 id="formas">Todas as Formas e Objetos no World.spawn</h2>
+        <table class="api-table">
+            <thead>
+                <tr>
+                    <th>Categoria</th>
+                    <th>Tipos aceitos em <code>World.spawn(tipo, ...)</code></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Formas Geométricas</td>
+                    <td><code>cube</code>, <code>sphere</code>, <code>cylinder</code>, <code>ramp</code>, <code>wedge_corner</code>, <code>cone</code>, <code>truncated_cone</code>, <code>tube</code>, <code>stair</code></td>
+                </tr>
+                <tr>
+                    <td>Personagens e Criaturas</td>
+                    <td><code>npc</code>, <code>zombie</code>, <code>soldier</code></td>
+                </tr>
+                <tr>
+                    <td>Construção e Cenário</td>
+                    <td><code>door</code>, <code>window</code>, <code>fence</code>, <code>arch</code>, <code>truss</code>, <code>tree</code>, <code>castle_tower</code>, <code>house</code>, <code>car</code>, <code>chair</code>, <code>chest</code>, <code>lamp</code></td>
+                </tr>
+                <tr>
+                    <td>Blocos de Gameplay</td>
+                    <td><code>spawn</code>, <code>checkpoint</code>, <code>lava</code>, <code>bounce</code>, <code>speed</code>, <code>teleport</code>, <code>light</code></td>
+                </tr>
+                <tr>
+                    <td>Efeitos e Sistemas</td>
+                    <td><code>explosion</code>, <code>sound</code>, <code>zone</code>, <code>model</code>, <code>folder</code>, <code>tool</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 id="destroy">Destruindo e Clonando entidades</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local copia = entity.clone()
+copia.position = entity.position + vec3(0, 4, 0)
+
+entity.on("click", function(player)
+    entity.destroy()
+end)</code></pre>
+        </div>
+
+        <h2 id="tags">Sistema de Tags</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.addTag("colecionavel")
+
+if entity.hasTag("colecionavel") then
+    print("Objeto pode ser coletado!")
+end
+
+local moedas = World.findByTag("colecionavel")</code></pre>
+        </div>
+
+        <h2 id="buscar">Procurando entidades no mundo (World)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Buscar a primeira entidade por nome:
+local porta = World.find("PortaSecreta")
+
+-- Buscar todas por nome:
+local moedas = World.findAll("Moeda")
+
+-- Buscar por tipo de objeto:
+local luzes = World.findByType("light")
+
+-- Obter todas as entidades ativas:
+local todas = World.getAll()</code></pre>
+        </div>
+
+        <h2 id="controle-mundo">Controle do Mundo (World)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Alterar a escala do tempo (câmera lenta / acelerado):
+World.timeScale = 0.5
+
+-- Pausar e retomar a simulação do mundo:
+World.pause()
+World.resume()</code></pre>
+        </div>
+
+        <h2 id="raycast">Raycast (Raio detector 3D)</h2>
+        <p>Dispara um raio no espaço 3D com suporte a filtro de objetos ignorados com <code>{ ignore = { ... } }</code>:</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local origem = Player.local.position + vec3(0, 2, 0)
+local direcao = vec3(0, 0, -1)
+local distanciaMaxima = 100
+
+-- Exemplo com lista de ignorados:
+local hit = World.raycast(origem, direcao, distanciaMaxima, {
+    ignore = { Player.local.character, entity }
+})
+
+if hit then
+    print("Bloco atingido:", hit.entity.name)
+    print("Ponto 3D:", hit.point)
+    print("Normal:", hit.normal)
+end</code></pre>
+        </div>
+
+        <h2 id="eventos">Eventos de Entidade e do Mundo</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.on("touch", function(player)
+    print(player.name, "tocou no bloco!")
+end)
+
+entity.on("click", function(player, pontoDeImpacto)
+    print(player.name, "clicou em:", pontoDeImpacto)
+end)
+
+World.on("ChefãoDerrotado", function(info)
+    Gui.announce("O Chefão " .. info.nome .. " foi derrotado!", 5)
+end)
+World.emit("ChefãoDerrotado", { nome = "Golem de Lava" })</code></pre>
+        </div>
+
+        <h2 id="matar">Bloco que mata ou dá dano</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.on("touch", function(player)
+    player.takeDamage(20)
+end)</code></pre>
+        </div>
+
+        <h2 id="cura">Bloco de cura</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.on("touch", function(player)
+    player.heal(25)
+    Gui.notify("Você recuperou +25 de vida!", 2)
+end)</code></pre>
+        </div>
+
+        <h2 id="campo-de-forca">Bloco de Campo de Força (ForceField)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Concede campo de força por 5 segundos ao tocar no bloco:
+entity.on("touch", function(player)
+    player.giveForceField(5)
+    Gui.notify("Campo de Força ativado!", 3)
+end)</code></pre>
+        </div>
+
+        <h2 id="click">Bloco interativo com clique</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.on("click", function(player)
+    player.addStat("Moedas", 1)
+    Sound.play("1/1001", 0.6) -- Áudio da biblioteca
+    entity.destroy()
+end)</code></pre>
+        </div>
+
+        <h2 id="cor">Cores (color)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local vermelho = color(1, 0, 0)
+local azul = color.fromRGB(0, 120, 255)
+local verde = color.fromHex("#00ff88")
+
+entity.on("click", function()
+    entity.color = color.random()
+end)</code></pre>
+        </div>
+
+        <h2 id="zonas">Zonas invisíveis (Trigger Zones)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local zonaSegura = World.spawn("zone", {
+    position = vec3(0, 3, 0),
+    size = vec3(12, 6, 12)
+})
+
+zonaSegura.on("enter", function(player)
+    Gui.hint("Você entrou na Zona Segura!", 3)
+    player.heal(100)
+end)
+
+zonaSegura.on("leave", function(player)
+    Gui.hint("Você saiu da Zona Segura. Cuidado!", 3)
+end)</code></pre>
+        </div>
+
+        <h2 id="explosao">Explosões dinâmicas</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.on("click", function()
+    World.spawn("explosion", {
+        position = entity.position,
+        radius = 15,
+        force = 500,
+        damage = true,
+        damageAmount = 45
+    })
+    Camera.shake(2.5, 0.6)
+end)</code></pre>
+        </div>
+
+        <h2 id="camera">Câmera (Camera)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>Camera.setType("follow")
+Camera.fov = 90
+Camera.shake(2.0, 0.5)
+
+-- Modo cutscene:
+Camera.setType("scriptable")
+Camera.setPosition(0, 20, 35)
+Camera.lookAt(0, 5, 0)</code></pre>
+        </div>
+
+        <h2 id="iluminacao">Iluminação e Céu (Lighting / Sky)</h2>
+        <p>Controle iluminação ambiente, neblina e configure o mapa de céu (Skybox) via <code>Sky:setSkybox</code> usando IDs de catálogo (<code>2/</code>) ou da biblioteca (<code>1/</code>):</p>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Alterar a textura do céu com IDs de catálogo:
+Sky:setSkybox({
+    bk = "2/101",
+    dn = "2/102",
+    ft = "2/103",
+    lf = "2/104",
+    rt = "2/105",
+    up = "2/106"
+})
+
+-- Iluminação global:
+Lighting.time = 18.5
+Lighting.brightness = 1.2
+Lighting.setFog(40, 180, "#2a1b3d")</code></pre>
+        </div>
+
+        <h2 id="sons">Sons e Música (Sound)</h2>
+        <p>Toque efeitos sonoros usando IDs de biblioteca (<code>1/</code>) ou catálogo (<code>2/</code>):</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Reproduzir um som rápido da biblioteca do usuário:
+Sound.play("1/5001", 0.8)
+
+-- Reproduzir um som do catálogo oficial Brickla:
+Sound.play("2/990", 0.5)
+
+-- Criar um objeto de áudio ambiente com loop:
+local musica = World.spawn("sound", {
+    soundId = "1/5002",
+    volume = 0.5,
+    looped = true
+})
+
+musica.play()</code></pre>
+        </div>
+
+        <h2 id="tween">Animações suaves com Tween</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local anim = Tween.create(entity, 2.0, {
+    position = entity.position + vec3(0, 8, 0),
+    rotation = vec3(0, 180, 0),
+    transparency = 0.5
+}, "easeInOutCubic")
+
+anim.play()</code></pre>
+        </div>
+
+        <h2 id="debris">Limpeza automática (Debris)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local projetil = World.spawn("sphere", {
+    position = Player.local.position + vec3(0, 2, 0),
+    pinned = false
+})
+
+projetil.velocity = vec3(0, 10, -40)
+
+-- Destrói a esfera após 4 segundos:
+Debris.add(projetil, 4)</code></pre>
+        </div>
+
+        <h2 id="input">Teclado, Mouse e Cursor (Input)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>Input.on("keydown", function(key)
+    if key == "e" then
+        Gui.notify("Você apertou a tecla E!", 2)
+    end
+end)
+
+Input.on("mousedown", function(botao, ponto3D)
+    if botao == 0 and ponto3D then
+        print("Clicou em:", ponto3D)
+    end
+end)</code></pre>
+        </div>
+
+        <h2 id="gui">GUI (Interface Gráfica - Gui)</h2>
+        <p>A biblioteca <code>Gui</code> manipula elementos de interface na tela:</p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>Gui.setText("lblPontos", "Pontos: 250")
+Gui.setImage("imgPerfil", "1/2005") -- Imagem de GUI por ID de asset
+
+Gui.show("janelaInventario")
+Gui.setStyle("btnAcao", "backgroundColor", "#10b981")
+
+Gui.onClick("btnAcao", function()
+    print("Botão clicado!")
+end)
+
+Gui.pin("meuPainel", "right-center")</code></pre>
+        </div>
+
+        <h2 id="guiscript">GuiScript com HTML (@HTML)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>@HTML.func
+<div id="loja" style="background:#171a21; padding:18px; border-radius:12px; color:#fff; font-family:sans-serif; width:240px; border:1px solid #2b303b;">
+    <h3 style="margin:0 0 8px;">Loja de Upgrades</h3>
+    <p id="txtMoedas" style="color:#ffd700; margin:0 0 12px;">Moedas: 0</p>
+    <button id="btnVelocidade" style="background:#3b82f6; border:none; color:#fff; padding:10px; border-radius:6px; cursor:pointer; width:100%; font-weight:bold;">
+        Comprar Super Velocidade (50)
+    </button>
+</div>
+@HTML.end
+
+Gui.pin("loja", "left-center")
+Player.local.setStat("Moedas", 100)
+Gui.setText("txtMoedas", "Moedas: " .. Player.local.getStat("Moedas"))
+
+Gui.onClick("btnVelocidade", function()
+    local moedas = Player.local.getStat("Moedas")
+    if moedas >= 50 then
+        Player.local.addStat("Moedas", -50)
+        Player.local.speed = 32
+        Gui.setText("txtMoedas", "Moedas: " .. Player.local.getStat("Moedas"))
+        Gui.notify("Upgrade comprado!", "Sua velocidade dobrou!", "", 4)
+    else
+        Gui.notify("Moedas insuficientes!", 3)
+    end
+end)</code></pre>
+        </div>
+
+        <h2 id="notificacoes">Notificações, Avisos e Prompts</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>Gui.notify("Você encontrou uma chave!", 4)
+Gui.hint("Dica: Pressione E para abrir.", 5)
+Gui.announce("RODADA 1 COMEÇOU!", 3)
+
+Gui.prompt("Código secreto", "Digite a senha...", function(resposta)
+    if resposta == "1234" then
+        Gui.notify("Senha correta!", 3)
+    end
+end)</code></pre>
+        </div>
+
+        <h2 id="vec3">Vec3 e Operações 3D</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local v1 = vec3(10, 5, 0)
+local v2 = vec3(2, 5, 0)
+local distancia = v1:distance(v2)
+local direcao = v1:normalize()</code></pre>
+        </div>
+
+        <h2 id="temporizadores">Temporizadores e Espera (wait, delay, setInterval)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>delay(2.5, function()
+    print("Passaram-se 2.5 segundos!")
+end)
+
+wait(1, function()
+    print("1 segundo depois!")
+end)
+
+local loopId = setInterval(function()
+    Player.local.heal(5)
+end, 2000)</code></pre>
+        </div>
+
+        <h2 id="network">Network (Rede e Multiplayer P2P)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>Network.send("DisparoLaser", {
+    atirador = Player.local.name,
+    origem = { x = 0, y = 5, z = 0 }
+})
+
+Network.on("DisparoLaser", function(dados, remetente)
+    print("Mensagem recebida de", remetente)
+end)</code></pre>
+        </div>
+
+        <h2 id="json">JSON (Encode e Decode)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local dados = { ouro = 250, itens = {"Espada", "Escudo"} }
+local texto = JSON.encode(dados)
+local objeto = JSON.decode(texto)</code></pre>
+        </div>
+
+        <h2 id="matematica">Funções Matemáticas Úteis (math)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local vidaSegura = math.clamp(140, 0, 100) -- 100
+local nota = math.round(7.6)               -- 8
+local vel = math.lerp(16, 32, 0.5)         -- 24</code></pre>
+        </div>
+
+        <h2 id="debug">Debug e Console do Desenvolvedor (F9)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>print("Mensagem no console")
+warn("Aviso em amarelo")
+Debug.log("Posição:", Player.local.position)</code></pre>
+        </div>
+
+        <h2 id="update">Loop de Jogo (Update)</h2>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>local alturaInicial = entity.position.y
+
+entity.on("update", function(dt)
+    local novaRotY = (entity.rotation.y + 120 * dt) % 360
+    local novaAltura = alturaInicial + math.sin(os.clock() * 3) * 0.5
+
+    entity.setRotation(0, novaRotY, 0)
+    entity.setPosition(entity.position.x, novaAltura, entity.position.z)
+end)</code></pre>
+        </div>
+
+        <h2 id="projeto">Exemplos de Projetos Prontos</h2>
+
+        <h3>1. Moeda Colecionável com Som de Biblioteca</h3>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.color = "#ffd700"
+entity.material = "neon"
+local disponivel = true
+
+entity.on("touch", function(player)
+    if not disponivel then return end
+    disponivel = false
+
+    player.addStat("Moedas", 10)
+    Sound.play("1/1001", 0.7) -- Toca som de moeda da biblioteca
+    Gui.notify("+10 Moedas!", 2)
+
+    entity.visible = false
+    entity.solid = false
+
+    delay(5, function()
+        entity.visible = true
+        entity.solid = true
+        disponivel = true
+    end)
+end)</code></pre>
+        </div>
+
+        <h3>2. Cadeira Interativa com Evento de Assento</h3>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>-- Cadeira que concede regeneração quando o jogador senta nela
+Player.local:on("seated", function(seat)
+    if seat then
+        Gui.hint("Você está sentando e descansando (+vida)!", 3)
+        Player.local.heal(50)
+    end
+end)
+
+entity.on("click", function(player)
+    player.sit()
+end)</code></pre>
+        </div>
+
+        <h3>3. Trampolim de Super Pulo com Invulnerabilidade</h3>
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.color = "#00ffcc"
+entity.material = "neon"
+entity.setLight({ enabled = true, brightness = 2.5, range = 15, color = "#00ffcc" })
+
+entity.on("touch", function(player)
+    player.jumpPower = 120
+    player:addForceField(5) -- Concede invulnerabilidade por 5 segundos
+    Gui.hint("Super Pulo e Campo de Força ativados!", 5)
+
+    delay(5, function()
+        player.jumpPower = 50
+    end)
+end)</code></pre>
+        </div>
+
+        <h2 id="ideia">A ideia principal</h2>
+        <p>Toda lógica no Brickla segue a estrutura nativa e intuitiva:</p>
+        <p><strong>1. Obter uma entidade ou o jogador</strong> &rarr; <strong>2. Escutar um evento com :on()</strong> &rarr; <strong>3. Executar ações usando World, Gui, Sound ou Player.local.</strong></p>
+
+        <div class="code-wrap">
+            <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+            <pre><code>entity.on("touch", function(player)
+    player.takeDamage(10)
+end)</code></pre>
+        </div>
+
+        <footer>
+            Tutorial e Documentação Oficial da API Lua - Brickla
+        </footer>
+    </main>
+</div>
+
+<script>
+function copyCode(button) {
+    const code = button.parentElement.querySelector("code").innerText;
+
+    navigator.clipboard.writeText(code).then(() => {
+        const oldText = button.innerText;
+        button.innerText = "Copiado!";
+
+        setTimeout(() => {
+            button.innerText = oldText;
+        }, 1200);
+    }).catch(() => {
+        button.innerText = "Erro";
+
+        setTimeout(() => {
+            button.innerText = "Copiar";
+        }, 1200);
+    });
+}
+</script>
+
+</body>
+</html>

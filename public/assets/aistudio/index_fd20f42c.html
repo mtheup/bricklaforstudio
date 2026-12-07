@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" class="adminStyle"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard</title><link rel="stylesheet" href="assets/admin.css"><link rel="stylesheet" href="assets/admin2.css"><link rel="stylesheet" href="assets/extra.css">
+<script src="assets/data.js"></script></head>
+<body><div id="main"><div id="AdminContainer"><div class="note">Versão estática offline — dados fictícios, nada é gravado.</div><div id="app"></div></div></div>
+<script>layout("index.html","Admin Dashboard");
+
+const cards=ADMIN_PAGES.map(([f,t])=>`<div class="card"><h3><a href="${f}">${t}</a></h3></div>`).join("");
+$("#app").innerHTML=`<div class="AdminPanel" style="max-width:960px"><fieldset><legend>Admin Dashboard</legend>
+<div style="background:lightsteelblue;padding:6px">This page intentionally left blank</div></fieldset></div>
+<div class="AdminPanel" style="max-width:960px;background:#fff"><h2 style="margin:0 0 10px">Resumo</h2>
+<div class="cards"><div class="card"><h3>Usuários</h3><p>${U.length} cadastrados · ${U.filter(x=>x[9]=="Banned").length} banidos</p></div>
+<div class="card"><h3>Reports</h3><p>${REP.filter(r=>r[5]=="Pending").length} pendentes de ${REP.length}</p></div>
+<div class="card"><h3>Assets</h3><p>${AS.filter(a=>a[5]=="Pending").length} aguardando moderação</p></div>
+<div class="card"><h3>Pagamentos</h3><p>${PAY.length} transações recentes</p></div></div>
+<h2 style="margin:16px 0 10px">Páginas</h2><div class="cards">${cards}</div></div>`;</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "name": "brickla with server",
+  "description": "A classic multiplayer block-building sandbox, catalog toy box, and forum community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

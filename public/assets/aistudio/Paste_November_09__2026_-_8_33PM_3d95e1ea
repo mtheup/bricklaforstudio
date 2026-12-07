@@ -1,0 +1,976 @@
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:19 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:20 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:21 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')
+20:33:22 [Script] -- [Lua Error] [string "local ROUND_TIME = 15
+..."]:17: attempt to perform arithmetic on a nil value (local 'dt')

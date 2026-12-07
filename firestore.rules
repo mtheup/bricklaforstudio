@@ -1,0 +1,586 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function callerData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isStaffRole(d) {
+      return d.get('isAdmin', false) == true ||
+             d.get('role', '') in ['co', 'dev', 'mod'];
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             isStaffRole(callerData());
+    }
+
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isValidId(id) { return id is string && id.size() > 0 && id.size() <= 128; }
+
+    // Ensure no personal/PII fields (birthday, gender, email, lastLoginIp) are stored on the public user document
+    function hasNoPublicPII(data) {
+      return !data.keys().hasAny(['birthday', 'gender', 'email', 'lastLoginIp']);
+    }
+
+    // Ensure RBAC, moderation, and internal fields are not modified by non-admins
+    function preservesPrivilegesAndModeration() {
+      return incoming().get('uid', existing().get('uid', '')) == existing().get('uid', '') &&
+             incoming().get('isAdmin', false) == existing().get('isAdmin', false) &&
+             incoming().get('role', null) == existing().get('role', null) &&
+             incoming().get('bannedUntil', null) == existing().get('bannedUntil', null) &&
+             incoming().get('banReason', null) == existing().get('banReason', null) &&
+             incoming().get('isMuted', false) == existing().get('isMuted', false) &&
+             incoming().get('isShadowbanned', false) == existing().get('isShadowbanned', false) &&
+             incoming().get('isHwidBanned', false) == existing().get('isHwidBanned', false) &&
+             incoming().get('isIpBanned', false) == existing().get('isIpBanned', false) &&
+             incoming().get('isWhitelisted', false) == existing().get('isWhitelisted', false) &&
+             incoming().get('internalNotes', null) == existing().get('internalNotes', null);
+    }
+
+    function isValidCreatorAssetGrant() {
+      let affected = incoming().diff(existing()).affectedKeys();
+      let assetId = incoming().get('lastCreatedAssetId', '');
+      let assetPath = /databases/$(database)/documents/assets/$(assetId);
+      let prevInv = existing().get('inventory', []);
+      let nextInv = incoming().get('inventory', []);
+      return assetId is string &&
+             assetId.size() > 0 &&
+             assetId.size() <= 128 &&
+             affected.hasOnly(['inventory', 'lastCreatedAssetId']) &&
+             affected.hasAny(['inventory']) &&
+             incoming().get('parts', 0) == existing().get('parts', 0) &&
+             exists(assetPath) &&
+             get(assetPath).data.get('creatorId', '') == request.auth.uid &&
+             prevInv is list &&
+             nextInv is list &&
+             !prevInv.hasAny([assetId]) &&
+             nextInv.size() == prevInv.size() + 1 &&
+             nextInv.hasAll(prevInv) &&
+             nextInv.hasAny([assetId]);
+    }
+
+    function isValidCatalogPurchase() {
+      let affected = incoming().diff(existing()).affectedKeys();
+      let assetId = incoming().get('lastPurchaseAssetId', '');
+      let assetPath = /databases/$(database)/documents/assets/$(assetId);
+      let assetDoc = get(assetPath).data;
+      let assetAfter = getAfter(assetPath).data;
+      let price = assetDoc.get('price', 0);
+      let prevInv = existing().get('inventory', []);
+      let nextInv = incoming().get('inventory', []);
+      return assetId is string &&
+             assetId.size() > 0 &&
+             assetId.size() <= 128 &&
+             affected.hasOnly(['parts', 'inventory', 'lastPurchaseAssetId']) &&
+             affected.hasAll(['inventory', 'lastPurchaseAssetId']) &&
+             exists(assetPath) &&
+             assetDoc.get('isOffSale', false) == false &&
+             assetDoc.get('isModerated', false) == false &&
+             price is number && price >= 0 &&
+             incoming().get('parts', 0) == existing().get('parts', 0) - price &&
+             incoming().get('parts', 0) >= 0 &&
+             prevInv is list &&
+             nextInv is list &&
+             !prevInv.hasAny([assetId]) &&
+             nextInv.size() == prevInv.size() + 1 &&
+             nextInv.hasAll(prevInv) &&
+             nextInv.hasAny([assetId]) &&
+             assetAfter.get('sales', 0) == assetDoc.get('sales', 0) + 1;
+    }
+
+    function isValidSellerPayment(sellerId) {
+      let affected = incoming().diff(existing()).affectedKeys();
+      let assetId = incoming().get('lastSaleAssetId', '');
+      let assetPath = /databases/$(database)/documents/assets/$(assetId);
+      let assetDoc = get(assetPath).data;
+      let buyerBeforePath = /databases/$(database)/documents/users/$(request.auth.uid);
+      let buyerBefore = get(buyerBeforePath).data;
+      let buyerAfter = getAfter(buyerBeforePath).data;
+      let price = assetDoc.get('price', 0);
+      return assetId is string &&
+             assetId.size() > 0 &&
+             assetId.size() <= 128 &&
+             affected.hasOnly(['parts', 'lastSaleAssetId']) &&
+             affected.hasAny(['parts']) &&
+             exists(assetPath) &&
+             assetDoc.get('creatorId', '') == sellerId &&
+             price is number && price > 0 &&
+             incoming().get('parts', 0) == existing().get('parts', 0) + price &&
+             buyerAfter.get('lastPurchaseAssetId', '') == assetId &&
+             buyerAfter.get('parts', 0) == buyerBefore.get('parts', 0) - price;
+    }
+
+    function isValidFriendMutation() {
+      let affected = incoming().diff(existing()).affectedKeys();
+      let prevFriends = existing().get('friends', []);
+      let nextFriends = incoming().get('friends', []);
+      let prevReqs = existing().get('friendRequests', []);
+      let nextReqs = incoming().get('friendRequests', []);
+      return affected.hasAny(['friends', 'friendRequests']) &&
+             affected.hasOnly(['friends', 'friendRequests']) &&
+             prevFriends is list && nextFriends is list &&
+             prevReqs is list && nextReqs is list &&
+             nextFriends.size() <= 1000 &&
+             nextReqs.size() <= 1000 &&
+             nextFriends.removeAll(prevFriends).hasOnly([request.auth.uid]) &&
+             prevFriends.removeAll(nextFriends).hasOnly([request.auth.uid]) &&
+             nextReqs.removeAll(prevReqs).hasOnly([request.auth.uid]) &&
+             prevReqs.removeAll(nextReqs).hasOnly([request.auth.uid]);
+    }
+
+    function isValidReferralBonus() {
+      let affected = incoming().diff(existing()).affectedKeys();
+      let callerBeforePath = /databases/$(database)/documents/users/$(request.auth.uid);
+      let callerBefore = get(callerBeforePath).data;
+      let callerAfter = getAfter(callerBeforePath).data;
+      let prevInv = existing().get('inventory', []);
+      let nextInv = incoming().get('inventory', []);
+      return affected.hasOnly(['parts', 'inventory']) &&
+             affected.hasAny(['parts']) &&
+             incoming().get('parts', 0) == existing().get('parts', 0) + 40 &&
+             callerBefore.get('referralCompleted', false) == false &&
+             callerAfter.get('referralCompleted', false) == true &&
+             prevInv is list &&
+             nextInv is list &&
+             nextInv.hasAll(prevInv) &&
+             nextInv.removeAll(prevInv).hasOnly(['96uhsqY7mhHibtGBEeaV']);
+    }
+
+    function isValidGame(data) {
+      return data.keys().hasAll(['title', 'creatorId']) &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 100 &&
+             data.get('description', '') is string && data.get('description', '').size() <= 5000 &&
+             data.get('thumbnail', '') is string && data.get('thumbnail', '').size() <= 1000 &&
+             (resource == null ? data.creatorId == request.auth.uid : data.creatorId == existing().creatorId);
+    }
+
+    function isValidAsset(data) {
+      return data.keys().hasAll(['name', 'type', 'creatorId', 'imageUrl', 'price']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             data.type is string && data.type.size() > 0 && data.type.size() <= 40 &&
+             data.imageUrl is string && data.imageUrl.size() <= 1000 &&
+             data.price is number && data.price >= 0 && data.price <= 10000000 &&
+             (resource == null ? data.creatorId == request.auth.uid : data.creatorId == existing().creatorId);
+    }
+
+    function isValidUploadedAsset(data) {
+      return data.keys().hasAll(['name', 'url', 'fileType', 'creatorId', 'sequentialId']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             data.url is string && data.url.size() > 0 && data.url.size() <= 1000 &&
+             data.sequentialId is number && data.sequentialId > 0 &&
+             (resource == null ? data.creatorId == request.auth.uid : data.creatorId == existing().creatorId);
+    }
+
+    // 1. Users Collection (Public Profile ONLY - NO PII)
+    match /users/{userId} {
+      allow read: if true;
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      // Registration: strictly no admin/role self-assignment, 0 parts, and no PII on public doc
+      allow create: if isValidId(userId) &&
+                    isOwner(userId) &&
+                    incoming().uid == request.auth.uid &&
+                    incoming().parts == 0 &&
+                    incoming().get('isAdmin', false) == false &&
+                    incoming().get('inventory', []) == [] &&
+                    incoming().get('friends', []) == [] &&
+                    incoming().get('friendRequests', []) == [] &&
+                    !incoming().keys().hasAny([
+                      'role', 'bannedUntil', 'banReason', 'isMuted',
+                      'isShadowbanned', 'isHwidBanned', 'isIpBanned',
+                      'isWhitelisted', 'internalNotes', 'warnings', 'referralCompleted'
+                    ]) &&
+                    hasNoPublicPII(incoming()) &&
+                    incoming().displayName is string &&
+                    incoming().displayName.size() >= 1 &&
+                    incoming().displayName.size() <= 30;
+
+      // Case 0: Heartbeat & Presence (lastActive & status only)
+      allow update: if isValidId(userId) &&
+                    isOwner(userId) &&
+                    preservesPrivilegesAndModeration() &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['lastActive', 'status']);
+
+      // Case 1: Owner updating their own public profile & preferences (allows stripping legacy PII fields)
+      allow update: if isValidId(userId) &&
+                    isOwner(userId) &&
+                    preservesPrivilegesAndModeration() &&
+                    (!incoming().diff(existing()).affectedKeys().hasAny(['birthday', 'gender', 'email', 'lastLoginIp']) || hasNoPublicPII(incoming())) &&
+                    incoming().get('parts', 0) == existing().get('parts', 0) &&
+                    incoming().get('displayName', '') is string &&
+                    incoming().get('displayName', '').size() >= 1 &&
+                    incoming().get('displayName', '').size() <= 30 &&
+                    incoming().diff(existing()).affectedKeys().hasOnly([
+                      'avatar', 'displayName', 'displayNameLower', 'friends', 'friendRequests',
+                      'favorites', 'status', 'lastActive', 'bio', 'activeSession',
+                      'birthday', 'gender', 'email', 'lastLoginIp'
+                    ]);
+
+      // Case 1B: Owner auto-repairing a corrupted timestamp sequentialId once
+      allow update: if isValidId(userId) &&
+                    isOwner(userId) &&
+                    preservesPrivilegesAndModeration() &&
+                    existing().get('sequentialId', 0) > 1000000000 &&
+                    incoming().sequentialId is number &&
+                    incoming().sequentialId > 0 &&
+                    incoming().sequentialId < 1000000000 &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['sequentialId']);
+
+      // Case 1C: Creator adding a newly created asset (verified against /assets/{assetId})
+      allow update: if isValidId(userId) &&
+                    isOwner(userId) &&
+                    preservesPrivilegesAndModeration() &&
+                    isValidCreatorAssetGrant();
+
+      // Case 1D: Owner acknowledging official warnings (cannot add/delete warnings)
+      allow update: if isValidId(userId) &&
+                    isOwner(userId) &&
+                    preservesPrivilegesAndModeration() &&
+                    incoming().warnings is list &&
+                    incoming().warnings.size() == existing().get('warnings', []).size() &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['warnings']);
+
+      // Case 2B: Owner claiming referral parts (+20) and marking referral completed
+      allow update: if isValidId(userId) &&
+                    isOwner(userId) &&
+                    preservesPrivilegesAndModeration() &&
+                    existing().get('referralCompleted', false) == false &&
+                    incoming().get('referralCompleted', false) == true &&
+                    incoming().get('parts', 0) == existing().get('parts', 0) + 20 &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['parts', 'referralCompleted']);
+
+      // Case 2C: Owner completing referral without parts change (skipping)
+      allow update: if isValidId(userId) &&
+                    isOwner(userId) &&
+                    preservesPrivilegesAndModeration() &&
+                    existing().get('referralCompleted', false) == false &&
+                    incoming().get('parts', 0) == existing().get('parts', 0) &&
+                    incoming().get('referralCompleted', false) == true &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['referralCompleted']);
+
+      // Case 3: Owner purchasing a catalog item (atomic check against asset price & sales increment)
+      allow update: if isValidId(userId) &&
+                    isOwner(userId) &&
+                    preservesPrivilegesAndModeration() &&
+                    isValidCatalogPurchase();
+
+      // Case 4: Other authenticated user operations (atomic seller payout, scoped friend update, or referral bonus)
+      allow update: if isValidId(userId) &&
+                    isAuthenticated() &&
+                    request.auth.uid != userId &&
+                    preservesPrivilegesAndModeration() && (
+                      isValidSellerPayment(userId) ||
+                      isValidFriendMutation() ||
+                      isValidReferralBonus()
+                    );
+
+      // Admin access to public moderation/profile fields (cannot inject PII)
+      allow update: if isValidId(userId) && isAdmin() && hasNoPublicPII(incoming());
+
+      // 1B. Private User Subcollection (Strictly isolated PII: birthday, gender, email)
+      // ONLY the user themselves (isOwner(userId)) can EVER read or write these documents — NOT EVEN ADMINS!
+      match /private/{docId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) &&
+                              incoming().keys().hasOnly(['birthday', 'gender', 'email', 'updatedAt']) &&
+                              (!incoming().keys().hasAny(['birthday']) || (incoming().birthday is string && incoming().birthday.size() <= 20)) &&
+                              (!incoming().keys().hasAny(['gender']) || (incoming().gender is string && incoming().gender.size() <= 20)) &&
+                              (!incoming().keys().hasAny(['email']) || (incoming().email is string && incoming().email.size() <= 120));
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // 1C. Encrypted Username-to-Auth Resolution (Single-document GET only; stores AES-256-GCM ciphertext, NEVER plaintext email!)
+    match /auth_usernames/{lookupKey} {
+      allow get: if isValidId(lookupKey);
+      allow list: if false;
+      allow create, update: if isValidId(lookupKey) &&
+                            isOwner(lookupKey) &&
+                            incoming().uid == request.auth.uid &&
+                            incoming().cipher is string &&
+                            incoming().cipher.size() > 0 &&
+                            incoming().cipher.size() <= 512 &&
+                            incoming().iv is string &&
+                            incoming().iv.size() > 0 &&
+                            incoming().iv.size() <= 64 &&
+                            incoming().salt is string &&
+                            incoming().salt.size() > 0 &&
+                            incoming().salt.size() <= 64 &&
+                            incoming().keys().hasOnly(['uid', 'cipher', 'iv', 'salt']);
+      allow delete: if isValidId(lookupKey) &&
+                    isAuthenticated() &&
+                    (isOwner(lookupKey) || existing().uid == request.auth.uid);
+    }
+
+    // 2. Games Collection
+    match /games/{gameId} {
+      allow read: if true;
+      allow create: if isValidId(gameId) &&
+                    isAuthenticated() &&
+                    isValidGame(incoming()) &&
+                    (
+                      isAdmin() ||
+                      (
+                        incoming().get('isModerated', false) == false &&
+                        incoming().get('isApproved', true) == true &&
+                        incoming().get('visits', 0) == 0 &&
+                        incoming().get('weeklyVisits', 0) == 0
+                      )
+                    );
+      allow update: if isValidId(gameId) && (
+                      (
+                        isOwner(existing().creatorId) &&
+                        isValidGame(incoming()) &&
+                        incoming().get('isModerated', false) == existing().get('isModerated', false) &&
+                        incoming().get('moderationStatus', null) == existing().get('moderationStatus', null) &&
+                        incoming().get('isApproved', true) == existing().get('isApproved', true) &&
+                        incoming().get('visits', 0) == existing().get('visits', 0)
+                      ) ||
+                      (
+                        isAuthenticated() &&
+                        request.auth.uid != existing().creatorId &&
+                        incoming().diff(existing()).affectedKeys().hasOnly(['visits', 'weeklyVisits', 'lastVisitReset']) &&
+                        incoming().visits == existing().get('visits', 0) + 1 &&
+                        incoming().get('weeklyVisits', 0) is number &&
+                        incoming().get('weeklyVisits', 0) >= 0 &&
+                        incoming().get('lastVisitReset', 0) is number &&
+                        incoming().get('lastVisitReset', 0) >= 0
+                      ) ||
+                      (isAdmin() && isValidGame(incoming()))
+                    );
+      allow delete: if isValidId(gameId) && (isOwner(existing().creatorId) || isAdmin());
+    }
+
+    // 3. Assets Collection
+    match /assets/{assetId} {
+      allow read: if true;
+      allow create: if isValidId(assetId) &&
+                    isAuthenticated() &&
+                    isValidAsset(incoming()) &&
+                    (
+                      isAdmin() ||
+                      (
+                        incoming().get('isApproved', false) == false &&
+                        incoming().get('isModerated', true) == true &&
+                        incoming().get('sales', 0) == 0
+                      )
+                    );
+      allow update: if isValidId(assetId) && (
+                      (
+                        isOwner(existing().creatorId) &&
+                        isValidAsset(incoming()) &&
+                        incoming().get('isModerated', false) == existing().get('isModerated', false) &&
+                        incoming().get('moderationStatus', null) == existing().get('moderationStatus', null) &&
+                        incoming().get('isApproved', false) == existing().get('isApproved', false) &&
+                        incoming().get('sales', 0) == existing().get('sales', 0)
+                      ) ||
+                      (
+                        isAuthenticated() &&
+                        existing().get('isOffSale', false) == false &&
+                        existing().get('isModerated', false) == false &&
+                        incoming().diff(existing()).affectedKeys().hasOnly(['sales']) &&
+                        incoming().sales == existing().get('sales', 0) + 1
+                      ) ||
+                      (isAdmin() && isValidAsset(incoming()))
+                    );
+      allow delete: if isValidId(assetId) && (isOwner(existing().creatorId) || isAdmin());
+    }
+
+    // 3B. Uploaded Media Assets Collection (Sounds, Musics, Textures, 3D Models)
+    match /uploaded_assets/{assetId} {
+      allow read: if true;
+      allow create: if isValidId(assetId) && isAuthenticated() && isValidUploadedAsset(incoming());
+      allow update: if isValidId(assetId) && (isOwner(existing().creatorId) || isAdmin()) && isValidUploadedAsset(incoming());
+      allow delete: if isValidId(assetId) && (isOwner(existing().creatorId) || isAdmin());
+    }
+
+    // 4. Forum Threads
+    match /threads/{threadId} {
+      allow read: if true;
+      allow create: if isValidId(threadId) &&
+                    isAuthenticated() &&
+                    incoming().authorId == request.auth.uid &&
+                    incoming().title is string && incoming().title.size() > 0 && incoming().title.size() <= 150 &&
+                    incoming().content is string && incoming().content.size() > 0 && incoming().content.size() <= 10000 &&
+                    (
+                      isAdmin() ||
+                      (
+                        incoming().get('isPinned', false) == false &&
+                        incoming().get('isLocked', false) == false &&
+                        incoming().get('views', 0) == 0 &&
+                        incoming().get('replyCount', 0) == 0
+                      )
+                    );
+      allow update: if isValidId(threadId) && (
+                      (
+                        isOwner(existing().authorId) &&
+                        incoming().authorId == existing().authorId &&
+                        incoming().get('isPinned', false) == existing().get('isPinned', false) &&
+                        incoming().get('isLocked', false) == existing().get('isLocked', false) &&
+                        incoming().get('views', 0) == existing().get('views', 0) &&
+                        incoming().get('replyCount', 0) == existing().get('replyCount', 0)
+                      ) ||
+                      (
+                        isAuthenticated() &&
+                        incoming().diff(existing()).affectedKeys().hasOnly(['views', 'replyCount']) &&
+                        incoming().get('views', 0) >= existing().get('views', 0) &&
+                        incoming().get('views', 0) <= existing().get('views', 0) + 1 &&
+                        incoming().get('replyCount', 0) >= existing().get('replyCount', 0) &&
+                        incoming().get('replyCount', 0) <= existing().get('replyCount', 0) + 1
+                      ) ||
+                      isAdmin()
+                    );
+      allow delete: if isValidId(threadId) && isAdmin();
+
+      // Subcollection: Replies
+      match /replies/{replyId} {
+        allow read: if true;
+        allow create: if isValidId(replyId) &&
+                      isAuthenticated() &&
+                      incoming().authorId == request.auth.uid &&
+                      incoming().content is string && incoming().content.size() > 0 && incoming().content.size() <= 5000 &&
+                      (
+                        get(/databases/$(database)/documents/threads/$(threadId)).data.get('isLocked', false) == false ||
+                        isAdmin()
+                      );
+        allow update: if isValidId(replyId) && (isOwner(existing().authorId) || isAdmin());
+        allow delete: if isValidId(replyId) && isAdmin();
+      }
+    }
+
+    // 5. Social Feeds Collection
+    match /feeds/{feedId} {
+      allow read: if true;
+      allow create: if isValidId(feedId) &&
+                    isAuthenticated() &&
+                    incoming().uid == request.auth.uid &&
+                    incoming().content is string && incoming().content.size() > 0 && incoming().content.size() <= 1000;
+      allow update, delete: if isValidId(feedId) && (isAdmin() || (isAuthenticated() && existing().uid == request.auth.uid));
+    }
+
+    // 6. Reports Collection (Readable and manageable ONLY by Admins; no reporterEmail PII)
+    match /reports/{reportId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if isValidId(reportId) &&
+                    isAuthenticated() &&
+                    !incoming().keys().hasAny(['reporterEmail']) &&
+                    incoming().keys().size() <= 20 &&
+                    incoming().get('details', '') is string &&
+                    incoming().get('details', '').size() <= 2000 &&
+                    incoming().get('reporterUid', incoming().get('reporterId', '')) == request.auth.uid;
+    }
+
+    // 7. Counters Collection (Strictly monotonic +1 increments for sequential IDs)
+    match /counters/{counterId} {
+      allow read: if true;
+      allow create: if isValidId(counterId) &&
+                    isAuthenticated() &&
+                    incoming().keys().hasOnly(['count']) &&
+                    incoming().count == 1;
+      allow update: if isValidId(counterId) &&
+                    isAuthenticated() &&
+                    incoming().keys().hasOnly(['count']) &&
+                    incoming().count == existing().count + 1;
+      allow delete: if isAdmin();
+    }
+
+    // 8. Settings Collection
+    match /settings/{settingsId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 9. Audit Logs Collection (Restricted strictly to Admins; immutable once written)
+    match /audit_logs/{logId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // 10. Game Servers Collection for P2P Multiplayer
+    match /game_servers/{serverId} {
+      allow read: if true;
+      allow create: if isAuthenticated() &&
+                    isValidId(serverId) &&
+                    incoming().gameId is string &&
+                    incoming().gameId.size() > 0 &&
+                    incoming().gameId.size() <= 128 &&
+                    incoming().hostUid == request.auth.uid &&
+                    incoming().get('hostEpoch', 1) == 1 &&
+                    incoming().get('maxPlayers', 6) is number &&
+                    incoming().get('maxPlayers', 6) >= 1 &&
+                    incoming().get('maxPlayers', 6) <= 100 &&
+                    incoming().get('currentPlayers', 1) is number &&
+                    incoming().get('currentPlayers', 1) >= 1 &&
+                    incoming().get('currentPlayers', 1) <= incoming().get('maxPlayers', 6) &&
+                    incoming().get('players', []) is list &&
+                    incoming().get('players', []).size() <= 100 &&
+                    !incoming().keys().hasAny(['isAdmin', 'role']);
+      allow update: if isAuthenticated() &&
+                    isValidId(serverId) && (
+                      // Case A: Host updating heartbeat, peerId, or players
+                      (
+                        existing().hostUid == request.auth.uid &&
+                        incoming().gameId == existing().gameId &&
+                        incoming().hostUid == existing().hostUid &&
+                        incoming().get('hostEpoch', 1) == existing().get('hostEpoch', 1) &&
+                        incoming().get('maxPlayers', 6) == existing().get('maxPlayers', 6) &&
+                        incoming().diff(existing()).affectedKeys().hasOnly(['peerId', 'hostUid', 'hostDisplayName', 'players', 'currentPlayers', 'lastHeartbeat']) &&
+                        incoming().get('currentPlayers', 0) is number &&
+                        incoming().get('currentPlayers', 0) >= 0 &&
+                        incoming().get('currentPlayers', 0) <= existing().get('maxPlayers', 6) &&
+                        incoming().get('players', []) is list &&
+                        incoming().get('players', []).size() <= 100
+                      ) ||
+                      // Case B: Host migration/takeover when current host heartbeat expired (>20s)
+                      (
+                        (request.time.toMillis() - existing().get('lastHeartbeat', 0) > 20000) &&
+                        incoming().gameId == existing().gameId &&
+                        incoming().hostUid == request.auth.uid &&
+                        incoming().get('hostEpoch', 1) == existing().get('hostEpoch', 1) + 1 &&
+                        incoming().get('maxPlayers', 6) == existing().get('maxPlayers', 6) &&
+                        incoming().diff(existing()).affectedKeys().hasOnly(['hostUid', 'hostDisplayName', 'peerId', 'hostEpoch', 'players', 'currentPlayers', 'lastHeartbeat']) &&
+                        incoming().get('currentPlayers', 1) is number &&
+                        incoming().get('currentPlayers', 1) >= 1 &&
+                        incoming().get('currentPlayers', 1) <= existing().get('maxPlayers', 6) &&
+                        incoming().get('players', []) is list &&
+                        incoming().get('players', []).size() <= 100 &&
+                        incoming().get('lastHeartbeat', 0) is number &&
+                        incoming().get('lastHeartbeat', 0) > 0
+                      )
+                    );
+      allow delete: if isAuthenticated() &&
+                    isValidId(serverId) && (
+                      // Case A: Current host deleting room
+                      existing().hostUid == request.auth.uid ||
+                      // Case B: Deleting dead server (>60s expired)
+                      (request.time.toMillis() - existing().get('lastHeartbeat', 0) > 60000) ||
+                      // Case C: Admin cleanup
+                      isAdmin()
+                    );
+    }
+
+    // 11. System Collection (e.g., system/config for featured game)
+    match /system/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Default deny fallback
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
